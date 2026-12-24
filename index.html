@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abtin Saateh | Biosensing researcher</title>
+<meta name="description" content="Abtin Saateh develops plasmonic biosensors and bioassays. Co-founder and CTO of NEOSENS, PhD from EPFL.">
+<!-- Typeface: Schibsted Grotesk, SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.1/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--deep:#0a3a38;--paper:#fff;--ink:#12302f;--soft:#506866;--line:#d5dfdd;--gold:#d9a035;--link:#0b6660;--tint:#e3efec}
+@media (prefers-color-scheme:dark){:root{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero a{color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:24px;font-size:16px}
+.bar a{text-decoration:none}.bar a:hover{text-decoration:underline}
+.intro{padding-top:clamp(56px,9vw,104px);position:relative}
+h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.lead{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.4;max-width:34em;margin-top:32px}
+.sub{max-width:38em;margin-top:18px;color:#c4d8d5}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-weight:600}
+canvas{display:block;width:100%;height:clamp(240px,34vw,400px);margin-top:12px;touch-action:pan-y}
+section{padding-top:88px}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:36px}
+h3{font-size:1.2rem;font-weight:650;line-height:1.35}
+.topic{display:grid;grid-template-columns:7fr 5fr;gap:24px 56px;align-items:center}
+.topic+.topic{margin-top:72px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+.slot{display:grid;place-items:center;aspect-ratio:3/2;background:var(--tint);color:var(--soft);border-radius:4px}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.topic h3{font-size:1.6rem;letter-spacing:-.02em;line-height:1.25}
+.topic p,.row div p{color:var(--soft);max-width:36em;margin-top:8px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:4px 56px;padding:22px 0;border-top:1px solid var(--line)}
+.key{color:var(--soft);font-size:17px;font-weight:400;line-height:1.65}
+.row div p{margin-top:4px}
+.pubs li+li{margin-top:28px}
+.pubs a{font-weight:600;font-size:1.1rem;line-height:1.4}
+.pubs p{color:var(--soft);font-size:16px;margin-top:4px}.pubs strong{color:var(--ink);font-weight:650}
+.after{border-top:1px solid var(--line);padding-top:22px}
+footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
+@media(max-width:720px){.topic,.row{grid-template-columns:1fr}.wrap{padding-left:20px;padding-right:20px}section{padding-top:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px 64px;align-items:start}
+.bio p{max-width:36em;margin-top:18px;font-size:1.125rem;line-height:1.6;color:#dce8e6}
+.bio h1{font-size:clamp(3rem,8.6vw,6.4rem)}
+.bio .lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.38;color:#fff;margin-top:30px}
+.top{margin-top:0}
+.portrait{aspect-ratio:4/5;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.profiles{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:32px;border-bottom:1px solid #2b5a57}
+.profiles li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid #2b5a57}
+.profiles a,.profiles span{white-space:nowrap}.bio .lead{text-wrap:balance}
+.profiles a{font-weight:650;text-decoration:none}.profiles a:hover{text-decoration:underline}
+.profiles span{font-size:15px;color:#a9c4c0}
+canvas{height:clamp(240px,36vw,440px);margin-top:20px}
+.text p{max-width:40em;font-size:1.125rem;line-height:1.65}.text p+p{margin-top:18px}
+.row div p:first-child{margin-top:0;color:var(--ink)}
+.pubs .sum{color:var(--ink);font-size:17px;max-width:40em;margin-top:6px}
+.intro{padding-top:clamp(48px,7vw,84px)}
+@media(max-width:920px){.top{grid-template-columns:1fr}.portrait{order:-1;width:min(200px,55vw)}}
+@media(max-width:560px){.profiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav class="wrap bar" aria-label="Main"><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#awards">Awards</a><a href="#outside">Outside the lab</a></nav>
+<div class="wrap intro">
+<div class="top">
+<div class="bio">
+<h1>Abtin Saateh</h1>
+<p class="lead">I develop biosensors and the bioassays that make them work.</p>
+<p>I am co-founder and CTO of <a href="https://neosens-dx.com/">NEOSENS</a>, where we build portable biosensors for testing water quality on site. I did my PhD at <a href="https://www.epfl.ch/en/">EPFL</a> in the <a href="https://www.epfl.ch/labs/bios/">Bionanophotonic Systems Laboratory</a> with Prof. Hatice Altug, on plasmonic biosensors for continuous monitoring.</p>
+<p>I am based in Lausanne, Switzerland.</p>
+<ul class="profiles"><li><a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a><span>Papers and citations</span></li><li><a href="https://www.linkedin.com/in/abtin-saateh">LinkedIn</a><span>Work and contact</span></li><li><a href="https://orcid.org/0000-0002-0768-237X">ORCID</a><span>Research record</span></li><li><a href="https://www.researchgate.net/profile/Abtin-Saateh">ResearchGate</a><span>Papers and questions</span></li><li><a href="https://people.epfl.ch/abtin.saateh?lang=en">EPFL</a><span>University profile</span></li><li><a href="https://neosens-dx.com/">NEOSENS</a><span>My start-up</span></li><li><a href="https://github.com/abtinsaateh">GitHub</a><span>Code</span></li></ul>
+</div>
+<!-- Portrait: upload a picture named photo.jpg next to this file and it appears here. -->
+<div class="portrait" id="portrait"><span>Your photo</span></div>
+</div>
+</div>
+<canvas id="film" role="img" aria-label="Illustration of a gold film with an array of nanoholes and nanoparticles binding to it"></canvas>
+</header>
+<main class="wrap">
+<section id="news"><h2>News</h2>
+<div class="row"><p class="key">January 2026</p><div><p>New paper in the <em>Journal of the American Chemical Society</em> on <a href="https://doi.org/10.1021/jacs.5c17838">reading the kinetics of digital immunoassays</a>.</p></div></div>
+<div class="row"><p class="key">October 2024</p><div><p>Our work on <a href="https://doi.org/10.1002/anie.202410076">continuous oligonucleotide monitoring</a> is out in <em>Angewandte Chemie</em>.</p></div></div>
+<div class="row"><p class="key">September 2023</p><div><p>EPFL News features the <a href="https://actu.epfl.ch/news/new-biosensor-detects-sepsis-in-newborns/">Neosens biosensor for sepsis in newborns</a>.</p></div></div>
+</section>
+<section id="research" class="text"><h2>Research</h2>
+<p>Most diagnostic tests give a single reading. In my doctoral work I built optical sensors that follow biomolecules over time, using gold nanostructures that respond when a molecule binds to their surface.</p>
+<p>Much of that depends on the biochemistry. I design assays from surface to signal, and I have developed them for my own projects and for those of colleagues. My earlier work was in droplet microfluidics and 3D cell culture.</p>
+</section>
+<section id="publications"><h2>Selected publications</h2>
+<div class="row"><h3 class="key">2026</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/jacs.5c17838">Kinetic Profiling in One-Step Digital Immunoassays Enables Multiplex Quantification across an Ultrabroad Dynamic Range</a><p><strong>A. Saateh</strong>, R. Allamehnejad, W. Yang, Y.-C. Liu, G. V. Tolstonog, H. Altug</p><p><em>Journal of the American Chemical Society</em> 148, 5253-5263</p><p class="sum">Watching single particles bind over time turns the hook effect from an error into useful information, so scarce and abundant proteins can be measured in one serum sample.</p></li></ul></div>
+<div class="row"><h3 class="key">2025</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/acsami.5c13180">High-Throughput Fabrication of Microscale Gold Nanoparticle Superstructures with Tunable Plasmonic Coupling for Ultrasensitive SERS Detection</a><p>J. Gao, Y. Liu, S. Zhou, Q. Liu, <strong>A. Saateh</strong>, H. Altug, T. Wang, B. Guo, J. Xu</p><p><em>ACS Applied Materials &amp; Interfaces</em> 17, 51032-51042</p><p class="sum">Gold nanoparticles assembled on polymer crystals make small, bright substrates for Raman sensing.</p></li><li><a href="https://doi.org/10.1021/acssensors.4c02569">Continuous Biosensing to Monitor Acute Systemic Inflammation, a Diagnostic Need for Therapeutic Guidance</a><p>G. Gouveia, <strong>A. Saateh</strong>, A. Swietlikowska, et al.</p><p><em>ACS Sensors</em> 10, 4-14</p><p class="sum">A perspective on which inflammation markers are worth following continuously, and what sensors still need to get there.</p></li></ul></div>
+<div class="row"><h3 class="key">2024</h3><ul class="pubs"><li><a href="https://doi.org/10.1002/anie.202410076">Long-Term and Continuous Plasmonic Oligonucleotide Monitoring Enabled by Regeneration Approach</a><p><strong>A. Saateh</strong>, S. Ansaryan, J. Gao, L. Oliveira de Miranda, P. Zijlstra, H. Altug</p><p><em>Angewandte Chemie International Edition</em> 63, e202410076</p><p class="sum">A sensor surface that resets in under a minute, and keeps working in human serum for days.</p></li></ul></div>
+<div class="row"><h3 class="key">2022</h3><ul class="pubs"><li><a href="https://doi.org/10.1002/smll.202107757">A Programmable Multifunctional 3D Cancer Cell Invasion Micro Platform</a><p>Q. Liu, A. Muralidharan, <strong>A. Saateh</strong>, Z. Ding, P. ten Dijke, P. E. Boukany</p><p><em>Small</em> 18, e2107757</p><p class="sum">Microbuckets in a hydrogel that guide how cancer cell clusters invade their surroundings.</p></li></ul></div>
+<div class="row"><h3 class="key">2019</h3><ul class="pubs"><li><a href="https://doi.org/10.1039/c9lc00641a">Real-time impedimetric droplet measurement (iDM)</a><p><strong>A. Saateh</strong>, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken</p><p><em>Lab on a Chip</em> 19, 3815-3824</p><p class="sum">Electrodes that measure the size and speed of droplets in real time, without a camera.</p></li></ul></div>
+<div class="row"><h3 class="key">2018</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/acsomega.8b00389">Evaporation-Induced Biomolecule Detection on Versatile Superhydrophilic Patterned Surfaces</a><p>P. Beyazkilic, <strong>A. Saateh</strong>, M. Bayindir, C. Elbuken</p><p><em>ACS Omega</em> 3, 13503-13509</p><p class="sum">Evaporating droplets concentrate a sample, which makes glucose and DNA easier to detect.</p></li></ul></div>
+<p class="after">My doctoral thesis is <a href="https://doi.org/10.5075/epfl-thesis-11156">Plasmonic Nanostructure Biosensors for Continuous Monitoring and Multiplexed Profiling with Ultra-Broad Dynamic Range</a>, EPFL, 2026. The full list is on <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a>.</p></section>
+<section id="teaching" class="text"><h2>Teaching and mentoring</h2>
+<p>Teaching is one of the parts of my work I love most. My favourite moment is when a student stops asking me what to do next and starts telling me what we should try.</p>
+<p>For three years I was the daily supervisor of the EPFL teams at SensUs, an international competition where students build a working biosensor. I mentored more than 40 master&rsquo;s students along the way. Our teams took first place for analytical performance two years in a row, and in 2022 we also won the prize for translation potential.</p>
+<p>What makes me proudest is what happened afterwards. The <a href="https://actu.epfl.ch/news/new-biosensor-detects-sepsis-in-newborns/">sepsis sensor</a> that started as a student project grew into <a href="https://neosens-dx.com/">NEOSENS</a>, the start-up I co-founded.</p>
+<p>I have also supervised student theses and taught microscopy at EPFL. I like working side by side at the bench, where a failed experiment is often the best lesson of the week.</p>
+</section>
+<section id="background"><h2>Background</h2>
+<div class="row"><p class="key"><a href="https://neosens-dx.com/">NEOSENS</a></p><div><h3>Co-founder and CTO</h3><p>I lead bioassay development and coordinate technical work with partners, from nanofabrication to cartridges.</p></div></div>
+<div class="row"><p class="key">EPFL</p><div><h3>PhD in Biotechnology and Bioengineering</h3><p>2020 to 2025, supervised by Prof. Hatice Altug.</p></div></div>
+<div class="row"><p class="key">TU Delft</p><div><h3>Research on 3D cancer cell invasion</h3><p>Work in the Department of Chemical Engineering, before the PhD.</p></div></div>
+<div class="row"><p class="key">Bilkent University</p><div><h3>Master&rsquo;s in Materials Science and Nanotechnology</h3><p>Real-time electrical measurement of droplets in microfluidic systems.</p></div></div>
+<div class="row"><p class="key">University of Tabriz</p><div><h3>Bachelor&rsquo;s in Mechanical Engineering</h3><p>Droplet and surface interaction, and superhydrophobicity.</p></div></div>
+</section>
+<section id="awards"><h2>Awards</h2>
+<div class="row"><p class="key">EPFL</p><div><h3>PhD Thesis Distinction (EDBB)</h3></div></div>
+<div class="row"><p class="key">SensUs 2022</p><div><h3>First place for analytical performance and for translation potential</h3><p>With the EPFL team I supervised, for a sepsis sensor.</p></div></div>
+<div class="row"><p class="key">SensUs 2021</p><div><h3>First place for analytical performance</h3><p>With the EPFL team I supervised, for an influenza sensor.</p></div></div>
+</section>
+<section id="outside" class="text"><h2>Outside the lab</h2>
+<p>When I am not working, I am probably hiking, often with a camera. Lausanne is a good place for that, with the Alps and the Jura both close by.</p>
+<p>Photography feels like a natural match for my research, because both are about light. In the lab I use it to detect molecules. In the mountains I just try to be there when it is good.</p>
+<p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
+</section>
+</main>
+<footer><div class="wrap">Abtin Saateh, 2026</div></footer>
+<script>
+// Shows photo.jpg if it exists. Without one, the live site hides the empty frame.
+(()=>{const f=document.getElementById('portrait'),i=new Image();i.alt='Portrait of Abtin Saateh';
+i.onload=()=>f.replaceChildren(i);i.onerror=()=>{if(location.hostname.endsWith('github.io'))f.remove()};i.src='photo.jpg'})();
+// Gold nanohole film: ruby nanoparticles settle into the holes, then stop.
+// Moving the pointer over the film adds more.
+(()=>{const c=document.getElementById('film'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,bg,holes=[],parts=[],raf=0,last=0,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ell=(k,x,y,a,b)=>{k.beginPath();k.ellipse(x,y,a,b,0,0,7);k.fill()};
+function build(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;const k=bg.getContext('2d');k.scale(d,d);
+const top=H*.24,f=H*.76,s=Math.max(.17,Math.min(.24,90/H)); // depth z runs from 1 (front) to 6 (horizon side)
+const yz=z=>top+f*(1/z-1/6)/(1-1/6);
+let q=k.createLinearGradient(0,top,0,H);q.addColorStop(0,'#7d6426');q.addColorStop(.3,'#c08c2c');q.addColorStop(1,'#eebb52');k.fillStyle=q;k.fillRect(0,top,W,H);
+q=k.createRadialGradient(W*.72,H*.62,0,W*.72,H*.62,W*.5);q.addColorStop(0,'rgba(255,240,190,.55)');q.addColorStop(1,'rgba(255,240,190,0)');k.fillStyle=q;k.fillRect(0,top,W,H);
+holes=[];let row=0;for(let z=5.8;z>.9;z-=s*.866,row++){const u=H*1.15/z,y=yz(z),r=u*s*.29,b=Math.max(.6,r*Math.min(.62,.95/z+.1));
+const n=Math.ceil(W/2/(u*s))+1;for(let i=-n;i<=n;i++){const x=W/2+(i+(row%2)/2)*u*s;
+k.fillStyle='rgba(255,236,176,.75)';ell(k,x,y+b*.14,r*1.07,b*1.07);k.fillStyle='#0a3a38';ell(k,x,y,r,b);
+k.fillStyle='rgba(56,160,140,.55)';ell(k,x,y+b*.3,r*.72,b*.6);holes.push({x,y,r,z,p:null})}}
+q=k.createLinearGradient(0,top-1,0,top+H*.16);q.addColorStop(0,'#0a3a38');q.addColorStop(1,'rgba(10,58,56,0)');k.fillStyle=q;k.fillRect(0,top-1,W,H*.17);
+parts=[];const near=holes.filter(h=>h.z<4&&h.x>0&&h.x<W&&h.y+h.r<H-6),N=Math.min(46,Math.round(W/22));
+for(let i=0;i<N;i++){const h=near[Math.floor(rnd()*near.length)];if(h&&!h.p)add(h,still?-1e5:performance.now()+rnd()*3600)}
+run()}
+function add(h,t){h.p={h,t};parts.push(h.p);if(parts.length>90){parts.shift().h.p=null}parts.sort((a,b)=>b.h.z-a.h.z)}
+function draw(now){g.clearRect(0,0,W,H);g.drawImage(bg,0,0,W,H);let busy=false;
+for(const p of parts){let e=(now-p.t)/1100;if(e<1)busy=true;if(e<0)continue;e=Math.min(1,e);const o=1-(1-e)**3,{x,r}=p.h,y=p.h.y-r*.35-(1-o)*H*.5,R=r*.86;
+if(e===1||o>.97){g.globalAlpha=.5;const l=g.createRadialGradient(x,p.h.y,r*.6,x,p.h.y,r*2.3);l.addColorStop(0,'#fff3c4');l.addColorStop(1,'rgba(255,243,196,0)');g.fillStyle=l;ell(g,x,p.h.y,r*2.3,r*1.2)}
+g.globalAlpha=Math.min(1,e*3);const q=g.createRadialGradient(x-R*.35,y-R*.4,R*.05,x,y,R);q.addColorStop(0,'#ffc2c6');q.addColorStop(.3,'#d8395a');q.addColorStop(1,'#6d0d27');g.fillStyle=q;ell(g,x,y,R,R)}
+g.globalAlpha=1;raf=busy?requestAnimationFrame(draw):0}
+function run(){if(!raf)raf=requestAnimationFrame(draw)}
+c.addEventListener('pointermove',e=>{const t=performance.now();if(t-last<90)return;last=t;const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+let m=null,D=1e9;for(const h of holes){const d=(h.x-x)**2+(h.y-y)**2;if(d<D){D=d;m=h}}if(m&&!m.p&&D<(m.r*2.5)**2){add(m,still?-1e5:t);run()}});
+let w=0;new ResizeObserver(()=>{if(c.clientWidth!==w){w=c.clientWidth;cancelAnimationFrame(raf);raf=0;build()}}).observe(c)})();
+</script>
+</body>
+</html>
