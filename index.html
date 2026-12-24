@@ -11,7 +11,7 @@
 :root{--deep:#0a3a38;--paper:#fff;--ink:#12302f;--soft:#506866;--line:#d5dfdd;--gold:#d9a035;--link:#0b6660;--tint:#e3efec}
 @media (prefers-color-scheme:dark){:root{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
@@ -20,8 +20,11 @@ a:hover{text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .hero{background:var(--deep);color:#fff;overflow:hidden}
 .hero a{color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:24px;font-size:16px}
-.bar a{text-decoration:none}.bar a:hover{text-decoration:underline}
+.menu{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #2b5a57}
+.bar{display:flex;gap:28px;font-size:16px;overflow-x:auto;scrollbar-width:none}
+.bar a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:15px 0 12px;border-bottom:3px solid transparent}
+.bar a:hover{color:#fff}.bar a[aria-current]{color:#fff;border-color:var(--gold)}
+.bar a:focus-visible{outline-offset:-4px}
 .intro{padding-top:clamp(56px,9vw,104px);position:relative}
 h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
 .lead{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.4;max-width:34em;margin-top:32px}
@@ -54,7 +57,7 @@ footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
 .bio h1{font-size:clamp(3rem,8.6vw,6.4rem)}
 .bio .lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.38;color:#fff;margin-top:30px}
 .top{margin-top:0}
-.portrait{aspect-ratio:4/5;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.portrait{aspect-ratio:1;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .profiles{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:32px;border-bottom:1px solid #2b5a57}
 .profiles li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid #2b5a57}
@@ -71,8 +74,8 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 </style>
 </head>
 <body>
-<header class="hero">
-<nav class="wrap bar" aria-label="Main"><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#awards">Awards</a><a href="#outside">Outside the lab</a></nav>
+<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="#top">Home</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#awards">Awards</a><a href="#outside">Outside the lab</a></div></nav>
+<header class="hero" id="top">
 <div class="wrap intro">
 <div class="top">
 <div class="bio">
@@ -80,10 +83,9 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 <p class="lead">I develop biosensors and the bioassays that make them work.</p>
 <p>I am co-founder and CTO of <a href="https://neosens-dx.com/">NEOSENS</a>, where we build portable biosensors for testing water quality on site. I did my PhD at <a href="https://www.epfl.ch/en/">EPFL</a> in the <a href="https://www.epfl.ch/labs/bios/">Bionanophotonic Systems Laboratory</a> with Prof. Hatice Altug, on plasmonic biosensors for continuous monitoring.</p>
 <p>I am based in Lausanne, Switzerland.</p>
-<ul class="profiles"><li><a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a><span>Papers and citations</span></li><li><a href="https://www.linkedin.com/in/abtin-saateh">LinkedIn</a><span>Work and contact</span></li><li><a href="https://orcid.org/0000-0002-0768-237X">ORCID</a><span>Research record</span></li><li><a href="https://www.researchgate.net/profile/Abtin-Saateh">ResearchGate</a><span>Papers and questions</span></li><li><a href="https://people.epfl.ch/abtin.saateh?lang=en">EPFL</a><span>University profile</span></li><li><a href="https://neosens-dx.com/">NEOSENS</a><span>My start-up</span></li><li><a href="https://github.com/abtinsaateh">GitHub</a><span>Code</span></li></ul>
+<ul class="profiles"><li><a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a><span>Papers and citations</span></li><li><a href="https://www.linkedin.com/in/abtin-saateh">LinkedIn</a><span>Work and contact</span></li><li><a href="https://orcid.org/0000-0002-0768-237X">ORCID</a><span>Research record</span></li><li><a href="https://www.researchgate.net/profile/Abtin-Saateh">ResearchGate</a><span>Papers and questions</span></li><li><a href="https://people.epfl.ch/abtin.saateh?lang=en">EPFL</a><span>University profile</span></li><li><a href="https://neosens-dx.com/">NEOSENS</a><span>My start-up</span></li><li><a href="https://github.com/asaateh">GitHub</a><span>Code</span></li></ul>
 </div>
-<!-- Portrait: upload a picture named photo.jpg next to this file and it appears here. -->
-<div class="portrait" id="portrait"><span>Your photo</span></div>
+<div class="portrait"><img src="photo.jpg" width="1000" height="1000" alt="Portrait of Abtin Saateh" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/49905981?s=460'"></div>
 </div>
 </div>
 <canvas id="film" role="img" aria-label="Illustration of a gold film with an array of nanoholes and nanoparticles binding to it"></canvas>
@@ -100,12 +102,10 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 </section>
 <section id="publications"><h2>Selected publications</h2>
 <div class="row"><h3 class="key">2026</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/jacs.5c17838">Kinetic Profiling in One-Step Digital Immunoassays Enables Multiplex Quantification across an Ultrabroad Dynamic Range</a><p><strong>A. Saateh</strong>, R. Allamehnejad, W. Yang, Y.-C. Liu, G. V. Tolstonog, H. Altug</p><p><em>Journal of the American Chemical Society</em> 148, 5253-5263</p><p class="sum">Watching single particles bind over time turns the hook effect from an error into useful information, so scarce and abundant proteins can be measured in one serum sample.</p></li></ul></div>
-<div class="row"><h3 class="key">2025</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/acsami.5c13180">High-Throughput Fabrication of Microscale Gold Nanoparticle Superstructures with Tunable Plasmonic Coupling for Ultrasensitive SERS Detection</a><p>J. Gao, Y. Liu, S. Zhou, Q. Liu, <strong>A. Saateh</strong>, H. Altug, T. Wang, B. Guo, J. Xu</p><p><em>ACS Applied Materials &amp; Interfaces</em> 17, 51032-51042</p><p class="sum">Gold nanoparticles assembled on polymer crystals make small, bright substrates for Raman sensing.</p></li><li><a href="https://doi.org/10.1021/acssensors.4c02569">Continuous Biosensing to Monitor Acute Systemic Inflammation, a Diagnostic Need for Therapeutic Guidance</a><p>G. Gouveia, <strong>A. Saateh</strong>, A. Swietlikowska, et al.</p><p><em>ACS Sensors</em> 10, 4-14</p><p class="sum">A perspective on which inflammation markers are worth following continuously, and what sensors still need to get there.</p></li></ul></div>
 <div class="row"><h3 class="key">2024</h3><ul class="pubs"><li><a href="https://doi.org/10.1002/anie.202410076">Long-Term and Continuous Plasmonic Oligonucleotide Monitoring Enabled by Regeneration Approach</a><p><strong>A. Saateh</strong>, S. Ansaryan, J. Gao, L. Oliveira de Miranda, P. Zijlstra, H. Altug</p><p><em>Angewandte Chemie International Edition</em> 63, e202410076</p><p class="sum">A sensor surface that resets in under a minute, and keeps working in human serum for days.</p></li></ul></div>
-<div class="row"><h3 class="key">2022</h3><ul class="pubs"><li><a href="https://doi.org/10.1002/smll.202107757">A Programmable Multifunctional 3D Cancer Cell Invasion Micro Platform</a><p>Q. Liu, A. Muralidharan, <strong>A. Saateh</strong>, Z. Ding, P. ten Dijke, P. E. Boukany</p><p><em>Small</em> 18, e2107757</p><p class="sum">Microbuckets in a hydrogel that guide how cancer cell clusters invade their surroundings.</p></li></ul></div>
 <div class="row"><h3 class="key">2019</h3><ul class="pubs"><li><a href="https://doi.org/10.1039/c9lc00641a">Real-time impedimetric droplet measurement (iDM)</a><p><strong>A. Saateh</strong>, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken</p><p><em>Lab on a Chip</em> 19, 3815-3824</p><p class="sum">Electrodes that measure the size and speed of droplets in real time, without a camera.</p></li></ul></div>
-<div class="row"><h3 class="key">2018</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/acsomega.8b00389">Evaporation-Induced Biomolecule Detection on Versatile Superhydrophilic Patterned Surfaces</a><p>P. Beyazkilic, <strong>A. Saateh</strong>, M. Bayindir, C. Elbuken</p><p><em>ACS Omega</em> 3, 13503-13509</p><p class="sum">Evaporating droplets concentrate a sample, which makes glucose and DNA easier to detect.</p></li></ul></div>
-<p class="after">My doctoral thesis is <a href="https://doi.org/10.5075/epfl-thesis-11156">Plasmonic Nanostructure Biosensors for Continuous Monitoring and Multiplexed Profiling with Ultra-Broad Dynamic Range</a>, EPFL, 2026. The full list is on <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a>.</p></section>
+<div class="row"><h3 class="key">Theses</h3><ul class="pubs"><li><a href="https://doi.org/10.5075/epfl-thesis-11156">Plasmonic Nanostructure Biosensors for Continuous Monitoring and Multiplexed Profiling with Ultra-Broad Dynamic Range</a><p>PhD thesis, EPFL, 2026</p></li><li><a href="https://hdl.handle.net/11693/52391">Real-Time Impedimetric Microfluidic Droplet Measurement (iDM)</a><p>Master&rsquo;s thesis, Bilkent University, 2019</p></li></ul></div>
+<p class="after">For the rest of my publications, please refer to my <a href="https://orcid.org/0000-0002-0768-237X">ORCID</a> and <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a> profiles.</p></section>
 <section id="teaching" class="text"><h2>Teaching and mentoring</h2>
 <p>Teaching is one of the parts of my work I love most. My favourite moment is when a student stops asking me what to do next and starts telling me what we should try.</p>
 <p>For three years I was the daily supervisor of the EPFL teams at SensUs, an international competition where students build a working biosensor. I mentored more than 40 master&rsquo;s students along the way. Our teams took first place for analytical performance two years in a row, and in 2022 we also won the prize for translation potential.</p>
@@ -132,9 +132,13 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 </main>
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
 <script>
-// Shows photo.jpg if it exists. Without one, the live site hides the empty frame.
-(()=>{const f=document.getElementById('portrait'),i=new Image();i.alt='Portrait of Abtin Saateh';
-i.onload=()=>f.replaceChildren(i);i.onerror=()=>{if(location.hostname.endsWith('github.io'))f.remove()};i.src='photo.jpg'})();
+// Marks the section being read in the fixed menu.
+(()=>{const links=[...document.querySelectorAll('.bar a')],secs=links.map(a=>document.querySelector(a.hash));let cur;
+function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(n===cur)return;cur=n;
+links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
 // Gold nanohole film: ruby nanoparticles settle into the holes, then stop.
 // Moving the pointer over the film adds more.
 (()=>{const c=document.getElementById('film'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
