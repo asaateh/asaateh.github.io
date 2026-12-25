@@ -53,29 +53,22 @@ footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
 .top{margin-top:0}
 .portrait{aspect-ratio:1;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
-.profiles{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:32px;border-bottom:1px solid #2b5a57}
-.profiles li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid #2b5a57}
-.profiles a,.profiles span{white-space:nowrap}.bio .lead{text-wrap:balance}
-.profiles a{font-weight:650;text-decoration:none}.profiles a:hover{text-decoration:underline}
-.profiles span{font-size:15px;color:#a9c4c0}
 canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 .text p{max-width:40em;font-size:1.125rem;line-height:1.65}.text p+p{margin-top:18px}
 .row div p:first-child{margin-top:0;color:var(--ink)}
 .pubs .sum{color:var(--ink);font-size:17px;max-width:40em;margin-top:6px}
 .intro{padding-top:clamp(48px,7vw,84px)}
 @media(max-width:920px){.top{grid-template-columns:1fr}.portrait{order:-1;width:min(200px,55vw)}}
-@media(max-width:560px){.profiles{grid-template-columns:1fr}}
-.project{display:grid;grid-template-columns:340px 1fr;gap:24px 48px;align-items:center;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-.project img{display:block;width:100%;height:auto;border-radius:4px}
-.project span span{display:block;max-width:34em;margin-top:8px;color:var(--soft)}
-.project strong{font-size:1.45rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
-.project b{display:inline-block;margin-top:16px;font-weight:650;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.project:hover b{text-decoration-thickness:2px}
-@media(max-width:720px){.project{grid-template-columns:1fr}}
+.bio .lead{text-wrap:balance}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:36px}
+.profiles h2{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #2b5a57;font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.4;color:#a9c4c0}
+.profiles li{padding:4px 0}
+.profiles a{font-weight:650;text-decoration:none}.profiles a:hover{text-decoration:underline}
+@media(max-width:480px){.profiles{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="#top">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#awards">Awards</a><a href="#outside">Outside the lab</a></div></nav>
+<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="#top">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#awards">Awards</a><a href="#outside">Outside the lab</a><a href="news/" target="_blank" rel="noopener">News</a></div></nav>
 <header class="hero" id="top">
 <div class="wrap intro">
 <div class="top">
@@ -84,7 +77,7 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 <p class="lead">I develop biosensors and the bioassays that make them work.</p>
 <p>I am co-founder and CTO of <a href="https://neosens-dx.com/">NEOSENS</a>, where we build portable biosensors for testing water quality on site. I did my PhD at <a href="https://www.epfl.ch/en/">EPFL</a> in the <a href="https://www.epfl.ch/labs/bios/">Bionanophotonic Systems Laboratory</a> with Prof. Hatice Altug, on plasmonic biosensors for continuous monitoring.</p>
 <p>I am based in Lausanne, Switzerland.</p>
-<ul class="profiles"><li><a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a><span>Papers and citations</span></li><li><a href="https://www.linkedin.com/in/abtin-saateh">LinkedIn</a><span>Work and contact</span></li><li><a href="https://orcid.org/0000-0002-0768-237X">ORCID</a><span>Research record</span></li><li><a href="https://www.researchgate.net/profile/Abtin-Saateh">ResearchGate</a><span>Papers and questions</span></li><li><a href="https://people.epfl.ch/abtin.saateh?lang=en">EPFL</a><span>University profile</span></li><li><a href="https://neosens-dx.com/">NEOSENS</a><span>My start-up</span></li><li><a href="https://github.com/asaateh">GitHub</a><span>Code</span></li></ul>
+<div class="profiles"><div><h2>Personal</h2><ul><li><a href="https://x.com/ASaateh">X (Twitter)</a></li><li><a href="https://github.com/asaateh">GitHub</a></li></ul></div><div><h2>Academic</h2><ul><li><a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-0768-237X">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Abtin-Saateh">ResearchGate</a></li><li><a href="https://people.epfl.ch/abtin.saateh?lang=en">EPFL</a></li></ul></div><div><h2>Professional</h2><ul><li><a href="https://www.linkedin.com/in/abtin-saateh">LinkedIn</a></li><li><a href="https://neosens-dx.com/">NEOSENS</a></li></ul></div></div>
 </div>
 <div class="portrait"><img src="photo.jpg" width="1000" height="1000" alt="Portrait of Abtin Saateh" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/49905981?s=460'"></div>
 </div>
@@ -97,10 +90,10 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 <p>Much of that depends on the biochemistry. I design assays from surface to signal, and I have developed them for my own projects and for those of colleagues. My earlier work was in droplet microfluidics and 3D cell culture.</p>
 </section>
 <section id="publications"><h2>Selected publications</h2>
-<div class="row"><h3 class="key">2026</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/jacs.5c17838">Kinetic Profiling in One-Step Digital Immunoassays Enables Multiplex Quantification across an Ultrabroad Dynamic Range</a><p><strong>A. Saateh</strong>, R. Allamehnejad, W. Yang, Y.-C. Liu, G. V. Tolstonog, H. Altug</p><p><em>Journal of the American Chemical Society</em> 148, 5253-5263</p><p class="sum">Watching single particles bind over time turns the hook effect from an error into useful information, so scarce and abundant proteins can be measured in one serum sample.</p></li></ul></div>
+<div class="row"><h3 class="key">2026</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/jacs.5c17838">Kinetic Profiling in One-Step Digital Immunoassays Enables Multiplex Quantification across an Ultrabroad Dynamic Range</a><p><strong>A. Saateh</strong>, R. Allamehnejad, W. Yang, Y.-C. Liu, G. V. Tolstonog, H. Altug</p><p><em>Journal of the American Chemical Society</em> 148, 5253-5263</p><p class="sum">Watching single particles bind over time turns the hook effect from an error into useful information, so scarce and abundant proteins can be measured in one serum sample. <a href="https://www.linkedin.com/posts/abtin-saateh_jacs-share-7422237509268451328-d6hG/" target="_blank" rel="noopener">Read my LinkedIn post about this work</a>.</p></li></ul></div>
 <div class="row"><h3 class="key">2024</h3><ul class="pubs"><li><a href="https://doi.org/10.1002/anie.202410076">Long-Term and Continuous Plasmonic Oligonucleotide Monitoring Enabled by Regeneration Approach</a><p><strong>A. Saateh</strong>, S. Ansaryan, J. Gao, L. Oliveira de Miranda, P. Zijlstra, H. Altug</p><p><em>Angewandte Chemie International Edition</em> 63, e202410076</p><p class="sum">A sensor surface that resets in under a minute, and keeps working in human serum for days.</p></li></ul></div>
 <div class="row"><h3 class="key">2019</h3><ul class="pubs"><li><a href="https://doi.org/10.1039/c9lc00641a">Real-time impedimetric droplet measurement (iDM)</a><p><strong>A. Saateh</strong>, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken</p><p><em>Lab on a Chip</em> 19, 3815-3824</p><p class="sum">Electrodes that measure the size and speed of droplets in real time, without a camera. <a href="idm/" target="_blank" rel="noopener">Explore the iDM project</a>.</p></li></ul></div>
-<div class="row"><h3 class="key">Theses</h3><ul class="pubs"><li><a href="https://doi.org/10.5075/epfl-thesis-11156">Plasmonic Nanostructure Biosensors for Continuous Monitoring and Multiplexed Profiling with Ultra-Broad Dynamic Range</a><p>PhD thesis, EPFL, 2026</p></li><li><a href="https://hdl.handle.net/11693/52391">Real-Time Impedimetric Microfluidic Droplet Measurement (iDM)</a><p>Master&rsquo;s thesis, Bilkent University, 2019</p></li></ul></div>
+<div class="row"><h3 class="key">Theses</h3><ul class="pubs"><li><a href="https://doi.org/10.5075/epfl-thesis-11156">Plasmonic Nanostructure Biosensors for Continuous Monitoring and Multiplexed Profiling with Ultra-Broad Dynamic Range</a><p>PhD thesis, EPFL, 2026</p><p class="sum">I had my private defense in November 2025. <a href="https://www.linkedin.com/posts/abtin-saateh_its-finally-my-turn-to-write-the-classic-share-7397235626598895617-V2Be/" target="_blank" rel="noopener">Read my LinkedIn post about it</a>.</p></li><li><a href="https://hdl.handle.net/11693/52391">Real-Time Impedimetric Microfluidic Droplet Measurement (iDM)</a><p>Master&rsquo;s thesis, Bilkent University, 2019</p></li></ul></div>
 <p class="after">For the rest of my publications, please refer to my <a href="https://orcid.org/0000-0002-0768-237X">ORCID</a> and <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a> profiles.</p></section>
 <section id="teaching" class="text"><h2>Teaching and mentoring</h2>
 <p>Teaching is one of the parts of my work I love most. My favourite moment is when a student stops asking me what to do next and starts telling me what we should try.</p>
@@ -125,17 +118,11 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 <p>Photography feels like a natural match for my research, because both are about light. In the lab I use it to detect molecules. In the mountains I just try to be there when it is good.</p>
 <p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
 </section>
-<section id="idm"><a class="project" href="idm/" target="_blank" rel="noopener">
-<img src="idm/cover.jpg" width="776" height="436" loading="lazy" alt="Illustration of droplets passing through an iDM scanner before particle synthesis">
-<span><strong>iDM, Impedimetric Droplet Measurement</strong>
-<span>A tool I developed during my master&rsquo;s at Bilkent University. It measures microfluidic droplets in real time.</span>
-<b>Explore the iDM project</b></span></a>
-</section>
 </main>
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
 <script>
 // Marks the section being read in the fixed menu.
-(()=>{const links=[...document.querySelectorAll('.bar a')],secs=links.map(a=>document.querySelector(a.hash));let cur;
+(()=>{const links=[...document.querySelectorAll('.bar a[href^="#"]')],secs=links.map(a=>document.querySelector(a.hash));let cur;
 function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
 if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(n===cur)return;cur=n;
 links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
