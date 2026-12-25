@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iDM | Impedimetric Droplet Measurement</title>
+<meta name="description" content="iDM is a free tool that measures the length, cap length and velocity of microfluidic droplets in real time. Download, tutorial and applications.">
+<!-- Typeface: Schibsted Grotesk, SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.1/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--deep:#0a3a38;--paper:#fff;--ink:#12302f;--soft:#506866;--line:#d5dfdd;--gold:#d9a035;--link:#0b6660;--tint:#e3efec}
+@media (prefers-color-scheme:dark){:root{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero a{color:#fff}
+.menu{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #2b5a57}
+.bar{display:flex;gap:28px;font-size:16px;overflow-x:auto;scrollbar-width:none}
+.bar a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:15px 0 12px;border-bottom:3px solid transparent}
+.bar a:hover{color:#fff}.bar a[aria-current]{color:#fff;border-color:var(--gold)}
+.bar a:focus-visible{outline-offset:-4px}
+.intro{padding-top:clamp(56px,9vw,104px);position:relative}
+h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.lead{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.4;max-width:34em;margin-top:32px}
+.sub{max-width:38em;margin-top:18px;color:#c4d8d5}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-weight:600}
+canvas{display:block;width:100%;height:clamp(240px,34vw,400px);margin-top:12px;touch-action:pan-y}
+section{padding-top:88px}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:36px}
+h3{font-size:1.2rem;font-weight:650;line-height:1.35}
+.topic{display:grid;grid-template-columns:7fr 5fr;gap:24px 56px;align-items:center}
+.topic+.topic{margin-top:72px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+.slot{display:grid;place-items:center;aspect-ratio:3/2;background:var(--tint);color:var(--soft);border-radius:4px}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.topic h3{font-size:1.6rem;letter-spacing:-.02em;line-height:1.25}
+.topic p,.row div p{color:var(--soft);max-width:36em;margin-top:8px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:4px 56px;padding:22px 0;border-top:1px solid var(--line)}
+.key{color:var(--soft);font-size:17px;font-weight:400;line-height:1.65}
+.row div p{margin-top:4px}
+.pubs li+li{margin-top:28px}
+.pubs a{font-weight:600;font-size:1.1rem;line-height:1.4}
+.pubs p{color:var(--soft);font-size:16px;margin-top:4px}.pubs strong{color:var(--ink);font-weight:650}
+.after{border-top:1px solid var(--line);padding-top:22px}
+footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
+@media(max-width:720px){.topic,.row{grid-template-columns:1fr}.wrap{padding-left:20px;padding-right:20px}section{padding-top:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px 64px;align-items:start}
+.bio p{max-width:36em;margin-top:18px;font-size:1.125rem;line-height:1.6;color:#dce8e6}
+.bio h1{font-size:clamp(3rem,8.6vw,6.4rem)}
+.bio .lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.38;color:#fff;margin-top:30px}
+.top{margin-top:0}
+.portrait{aspect-ratio:1;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.profiles{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:32px;border-bottom:1px solid #2b5a57}
+.profiles li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid #2b5a57}
+.profiles a,.profiles span{white-space:nowrap}.bio .lead{text-wrap:balance}
+.profiles a{font-weight:650;text-decoration:none}.profiles a:hover{text-decoration:underline}
+.profiles span{font-size:15px;color:#a9c4c0}
+canvas{height:clamp(240px,36vw,440px);margin-top:20px}
+.text p{max-width:40em;font-size:1.125rem;line-height:1.65}.text p+p{margin-top:18px}
+.row div p:first-child{margin-top:0;color:var(--ink)}
+.pubs .sum{color:var(--ink);font-size:17px;max-width:40em;margin-top:6px}
+.intro{padding-top:clamp(48px,7vw,84px)}
+@media(max-width:920px){.top{grid-template-columns:1fr}.portrait{order:-1;width:min(200px,55vw)}}
+@media(max-width:560px){.profiles{grid-template-columns:1fr}}
+.hero .top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding-bottom:72px}
+.hero img{display:block;width:100%;height:auto;border-radius:4px}
+.hero h1{font-size:clamp(3.4rem,9vw,6.6rem)}
+.get{display:inline-block;margin-top:28px;padding:13px 22px;background:var(--gold);border-radius:4px;font-weight:650;text-decoration:none}
+.hero a.get{color:#0a2a29}.get:hover{text-decoration:underline}
+section h3{margin-top:44px;font-size:1.4rem;letter-spacing:-.015em}
+main p,main li{max-width:42em;font-size:1.0625rem;line-height:1.65}
+main p{margin-top:16px}h2+p{margin-top:0}
+ol,ul.d{margin:18px 0 0;padding-left:1.4em;list-style:revert}ol li,ul.d li{margin-top:12px;padding-left:.3em}ol ul.d{margin-top:4px}
+main figure{margin:32px 0 0;max-width:860px}
+main figure img{background:#545454;border-radius:4px}
+figcaption{max-width:48em}
+.cite{padding:20px 24px;background:var(--tint);border-radius:4px}
+@media(max-width:920px){.hero .top{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="../">Abtin Saateh</a><a href="#top">iDM</a><a href="#start">Get started</a><a href="#use">How to use</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#paper">Paper</a></div></nav>
+<header class="hero" id="top"><div class="wrap intro"><div class="top">
+<div class="bio"><h1>iDM</h1>
+<p class="lead">Impedimetric Droplet Measurement</p>
+<p>iDM is a real-time tool for measuring picoliter to nanoliter droplets, including their length, velocity and cap length.</p>
+<a class="get" href="https://github.com/asaateh/iDM">Download iDM from GitHub</a></div>
+<img src="cover.jpg" width="776" height="436" alt="Illustration of droplets passing through an iDM scanner before particle synthesis">
+</div></div></header>
+<main class="wrap">
+<section id="start"><h2>Get started</h2>
+<ol><li>Set the frequency, sample rate and voltage. The recommended values are set by default.</li><li>Set the detection thresholds.</li><li>Set your electrode configuration.</li><li>iDM is ready to go.</li></ol>
+<h3>What you need</h3>
+<ul class="d"><li>The LabVIEW run-time engine, because iDM was developed in LabVIEW 2017.</li><li>An HF2LI lock-in amplifier from Zurich Instruments, to obtain the impedimetric signal.</li><li>A microfluidic chip with electrodes. Making one requires a clean room and standard lithography.</li></ul>
+<h3>Setup</h3>
+<figure><img src="setup.jpg" width="792" height="456" alt="Diagram of the pressure pump, microfluidic chip with gold electrodes, transimpedance amplifier, lock-in amplifier and laptop running iDM"><figcaption>The full iDM setup, from the pressure pump and chip to the amplifiers and software.</figcaption></figure>
+</section>
+<section id="use"><h2>How to use iDM</h2>
+<ol><li>Press <strong>Start</strong> and wait a few seconds while the software connects to the lock-in amplifier.</li>
+<li>Set the parameters under <strong>Settings</strong>.<ul class="d">
+<li>Under <strong>Lock-in Amplifier</strong>, set the oscillator frequency, data transfer rate, impedance component of the signal and applied voltage. The defaults are shown in panel 2.1.</li>
+<li>Under <strong>Detection Thresholds</strong>, set the shifter so that the signal base stays at zero. A rough estimate is enough. Then set P1 Upper Limit, P1 Lower Limit and P2 Upper Limit. The red dashed lines in the figure show roughly where the P1 limits belong. Set P2 Upper Limit in the same way as P1 Upper Limit, using the <strong>Signal Derivative</strong> tab.</li>
+<li>Under <strong>Electrode Geometry</strong>, enter the electrode width and gap.</li></ul></li>
+<li>Press <strong>Save</strong> to start the droplet analysis.</li></ol>
+<figure><img src="settings.jpg" width="787" height="570" alt="iDM configuration screen with the start button, settings and save button numbered 1 to 3, and a real-time signal with P1 limits"><figcaption>The Configuration tab. The numbers match the steps above.</figcaption></figure>
+</section>
+<section id="results"><h2>Reading the results</h2>
+<p>The <strong>Results</strong> tab has four parts.</p>
+<ol><li><strong>Time</strong> starts automatically with data recording. Use <strong>Record Timer</strong> to stop recording after a set time.</li>
+<li>The droplet panel shows how many droplets have passed and how many were analyzed, along with droplet frequency and average spacing.</li>
+<li>The main panel shows droplet length (<em>L</em>), cap length (<em>CL</em>) and velocity (<em>V</em>), each in its own tab.<ul class="d">
+<li>Plots and histograms update in real time. Right-click a plot and choose <strong>Export</strong> to save it. Turn on <strong>Range</strong> to show only the latest droplets. You can also change the histogram intervals while iDM is running, and the change appears after the next droplet.</li>
+<li>Enter a <strong>Desired CV</strong>, and the light turns green when the measured coefficient of variation falls below it.</li>
+<li>The lower right shows the minimum, maximum, mean, standard deviation and coefficient of variation.</li></ul></li>
+<li><strong>Later on</strong> tracks the newest droplets separately, without interrupting the recording. Restarting it clears its values and begins again.</li></ol>
+<figure><img src="results.jpg" width="787" height="493" alt="iDM results screen with four numbered areas, a droplet length plot and a length histogram"><figcaption>The Results tab. The numbers match the list above.</figcaption></figure>
+</section>
+<section id="applications"><h2>Applications</h2>
+<p>Droplet microfluidics uses droplets as tiny reactors for drug delivery, cell studies, material synthesis and chemical reactions. iDM monitors those droplets as they form, so you can check that they are as uniform as the experiment needs.</p>
+<h3>Particle synthesis</h3>
+<p>We used iDM to watch droplet size in real time while making polyethylene glycol (PEG) particles. Once the droplets reached a uniformity limit chosen by the user, a green light signalled that synthesis could begin.</p>
+<p>The droplets were cured with UV light into spherical particles with an average diameter of 106 &micro;m. The coefficient of variation was 2.8% for 50 particles measured in optical images, close to the 3.3% that iDM measured for the droplets. The particles shrank by 53% in diameter during curing.</p>
+<figure><img src="histograms.jpg" width="478" height="188" alt="Two histograms, droplet size measured by iDM and particle diameter measured by optical microscopy"><figcaption>Droplet size measured by iDM (b) and particle diameter from optical microscopy (c).</figcaption></figure>
+<h3>Pump response time</h3>
+<p>We also used iDM to compare how quickly droplet size settles after a change in a pressure pump (Elveflow OB1) and a syringe pump (KDScientific 270).</p>
+<p>With the pressure pump, droplets reached their new size in about 12 s. With the syringe pump, it took around 100 s, roughly ten times longer. Two other syringe pump models gave similar results.</p>
+<figure><img src="response.jpg" width="787" height="412" alt="Droplet length over time for step changes with a pressure pump and a syringe pump"><figcaption>Droplet length after each step change with a pressure pump (a) and a syringe pump (b).</figcaption></figure>
+</section>
+<section id="paper"><h2>Paper</h2>
+<p>If you use iDM in your work, please cite our paper.</p>
+<p class="cite">A. Saateh, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken. <a href="https://doi.org/10.1039/c9lc00641a">Real-time impedimetric droplet measurement (iDM)</a>. <em>Lab on a Chip</em> 19, 3815-3824, 2019.</p>
+<h3>Acknowledgment</h3>
+<p>This project was supported by the Scientific and Technological Research Council of Turkey (T&Uuml;B&#304;TAK, Project No. 215E086). The authors thank Dr. B&uuml;lend Orta&ccedil; for his support with the particle synthesis experiments.</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026</div></footer>
+<script>
+// Marks the section being read in the fixed menu.
+(()=>{const links=[...document.querySelectorAll('.bar a[href^="#"]')],secs=links.map(a=>document.querySelector(a.hash));let cur;
+function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(n===cur)return;cur=n;
+links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
+</script>
+</body>
+</html>

@@ -28,29 +28,23 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .intro{padding-top:clamp(56px,9vw,104px);position:relative}
 h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
 .lead{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.4;max-width:34em;margin-top:32px}
-.sub{max-width:38em;margin-top:18px;color:#c4d8d5}
-.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-weight:600}
 canvas{display:block;width:100%;height:clamp(240px,34vw,400px);margin-top:12px;touch-action:pan-y}
 section{padding-top:88px}
 h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:36px}
 h3{font-size:1.2rem;font-weight:650;line-height:1.35}
-.topic{display:grid;grid-template-columns:7fr 5fr;gap:24px 56px;align-items:center}
-.topic+.topic{margin-top:72px}
 figure{margin:0}
 figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
-.slot{display:grid;place-items:center;aspect-ratio:3/2;background:var(--tint);color:var(--soft);border-radius:4px}
 figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
-.topic h3{font-size:1.6rem;letter-spacing:-.02em;line-height:1.25}
-.topic p,.row div p{color:var(--soft);max-width:36em;margin-top:8px}
+.row div p{color:var(--soft);max-width:36em;margin-top:8px}
 .row{display:grid;grid-template-columns:240px 1fr;gap:4px 56px;padding:22px 0;border-top:1px solid var(--line)}
 .key{color:var(--soft);font-size:17px;font-weight:400;line-height:1.65}
 .row div p{margin-top:4px}
 .pubs li+li{margin-top:28px}
-.pubs a{font-weight:600;font-size:1.1rem;line-height:1.4}
+.pubs li>a{font-weight:600;font-size:1.1rem;line-height:1.4}
 .pubs p{color:var(--soft);font-size:16px;margin-top:4px}.pubs strong{color:var(--ink);font-weight:650}
 .after{border-top:1px solid var(--line);padding-top:22px}
 footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
-@media(max-width:720px){.topic,.row{grid-template-columns:1fr}.wrap{padding-left:20px;padding-right:20px}section{padding-top:68px}}
+@media(max-width:720px){.row{grid-template-columns:1fr}.wrap{padding-left:20px;padding-right:20px}section{padding-top:68px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .top{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px 64px;align-items:start}
 .bio p{max-width:36em;margin-top:18px;font-size:1.125rem;line-height:1.6;color:#dce8e6}
@@ -71,6 +65,13 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 .intro{padding-top:clamp(48px,7vw,84px)}
 @media(max-width:920px){.top{grid-template-columns:1fr}.portrait{order:-1;width:min(200px,55vw)}}
 @media(max-width:560px){.profiles{grid-template-columns:1fr}}
+.project{display:grid;grid-template-columns:340px 1fr;gap:24px 48px;align-items:center;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.project img{display:block;width:100%;height:auto;border-radius:4px}
+.project span span{display:block;max-width:34em;margin-top:8px;color:var(--soft)}
+.project strong{font-size:1.45rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.project b{display:inline-block;margin-top:16px;font-weight:650;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.project:hover b{text-decoration-thickness:2px}
+@media(max-width:720px){.project{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 <section id="publications"><h2>Selected publications</h2>
 <div class="row"><h3 class="key">2026</h3><ul class="pubs"><li><a href="https://doi.org/10.1021/jacs.5c17838">Kinetic Profiling in One-Step Digital Immunoassays Enables Multiplex Quantification across an Ultrabroad Dynamic Range</a><p><strong>A. Saateh</strong>, R. Allamehnejad, W. Yang, Y.-C. Liu, G. V. Tolstonog, H. Altug</p><p><em>Journal of the American Chemical Society</em> 148, 5253-5263</p><p class="sum">Watching single particles bind over time turns the hook effect from an error into useful information, so scarce and abundant proteins can be measured in one serum sample.</p></li></ul></div>
 <div class="row"><h3 class="key">2024</h3><ul class="pubs"><li><a href="https://doi.org/10.1002/anie.202410076">Long-Term and Continuous Plasmonic Oligonucleotide Monitoring Enabled by Regeneration Approach</a><p><strong>A. Saateh</strong>, S. Ansaryan, J. Gao, L. Oliveira de Miranda, P. Zijlstra, H. Altug</p><p><em>Angewandte Chemie International Edition</em> 63, e202410076</p><p class="sum">A sensor surface that resets in under a minute, and keeps working in human serum for days.</p></li></ul></div>
-<div class="row"><h3 class="key">2019</h3><ul class="pubs"><li><a href="https://doi.org/10.1039/c9lc00641a">Real-time impedimetric droplet measurement (iDM)</a><p><strong>A. Saateh</strong>, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken</p><p><em>Lab on a Chip</em> 19, 3815-3824</p><p class="sum">Electrodes that measure the size and speed of droplets in real time, without a camera.</p></li></ul></div>
+<div class="row"><h3 class="key">2019</h3><ul class="pubs"><li><a href="https://doi.org/10.1039/c9lc00641a">Real-time impedimetric droplet measurement (iDM)</a><p><strong>A. Saateh</strong>, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken</p><p><em>Lab on a Chip</em> 19, 3815-3824</p><p class="sum">Electrodes that measure the size and speed of droplets in real time, without a camera. <a href="idm/" target="_blank" rel="noopener">Explore the iDM project</a>.</p></li></ul></div>
 <div class="row"><h3 class="key">Theses</h3><ul class="pubs"><li><a href="https://doi.org/10.5075/epfl-thesis-11156">Plasmonic Nanostructure Biosensors for Continuous Monitoring and Multiplexed Profiling with Ultra-Broad Dynamic Range</a><p>PhD thesis, EPFL, 2026</p></li><li><a href="https://hdl.handle.net/11693/52391">Real-Time Impedimetric Microfluidic Droplet Measurement (iDM)</a><p>Master&rsquo;s thesis, Bilkent University, 2019</p></li></ul></div>
 <p class="after">For the rest of my publications, please refer to my <a href="https://orcid.org/0000-0002-0768-237X">ORCID</a> and <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ">Google Scholar</a> profiles.</p></section>
 <section id="teaching" class="text"><h2>Teaching and mentoring</h2>
@@ -123,6 +124,12 @@ canvas{height:clamp(240px,36vw,440px);margin-top:20px}
 <p>When I am not working, I am probably hiking, often with a camera. Lausanne is a good place for that, with the Alps and the Jura both close by.</p>
 <p>Photography feels like a natural match for my research, because both are about light. In the lab I use it to detect molecules. In the mountains I just try to be there when it is good.</p>
 <p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
+</section>
+<section id="idm"><a class="project" href="idm/" target="_blank" rel="noopener">
+<img src="idm/cover.jpg" width="776" height="436" loading="lazy" alt="Illustration of droplets passing through an iDM scanner before particle synthesis">
+<span><strong>iDM, Impedimetric Droplet Measurement</strong>
+<span>A tool I developed during my master&rsquo;s at Bilkent University. It measures microfluidic droplets in real time.</span>
+<b>Explore the iDM project</b></span></a>
 </section>
 </main>
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
