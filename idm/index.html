@@ -86,6 +86,21 @@ figcaption{max-width:48em}
 .cite{padding:20px 24px;background:var(--tint);border-radius:4px}
 @media(max-width:920px){.hero .top{grid-template-columns:1fr}}
 .notice{background:#124c49}.notice p{max-width:1080px;margin:0 auto;padding-top:12px;padding-bottom:12px;font-size:16px;line-height:1.5;color:#dce8e6}
+/* fluid width */
+html{font-size:clamp(16px,11.2px + .44vw,24px)}
+body,.key{font-size:1.0625rem}
+.wrap,.notice p.wrap{max-width:2400px;padding-left:clamp(20px,5vw,140px);padding-right:clamp(20px,5vw,140px)}
+.bar{font-size:1rem;gap:clamp(20px,2vw,44px)}
+.pubs p{font-size:1rem}.pubs .sum{font-size:1.0625rem}
+.row div p,.pubs .sum{max-width:54em}
+@media(min-width:721px){.row{grid-template-columns:minmax(150px,22%) minmax(0,1fr)}}
+@media(min-width:921px){.top{grid-template-columns:minmax(0,1fr) clamp(300px,27vw,640px);gap:40px clamp(48px,6vw,140px)}}
+.bio p{max-width:44em}
+.bio h1,.hero h1{font-size:clamp(3rem,8.2vw,11rem)}
+canvas{height:clamp(240px,30vw,720px)}
+@media(min-width:1000px){.text{columns:2;column-gap:clamp(48px,5vw,110px)}.text h2{column-span:all}.text p{max-width:none;orphans:3;widows:3}}
+main p,main li{max-width:50em}main figure{max-width:min(100%,64rem)}figcaption{font-size:.95rem}
+@media(min-width:1000px){main section{display:grid;grid-template-columns:22% minmax(0,1fr);column-gap:56px}main section>*{grid-column:2;min-width:0}main section>h2{grid-column:1;grid-row:1/span 60;font-size:clamp(1.7rem,2.3vw,2.7rem)}main section>h2+*{margin-top:0}main section>h2+ol>li:first-child{margin-top:0}}
 </style>
 </head>
 <body>
