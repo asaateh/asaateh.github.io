@@ -81,6 +81,19 @@ body,.key{font-size:1rem}
 .bio h1,.hero h1{font-size:clamp(2.6rem,5.6vw,5rem)}
 canvas{height:clamp(240px,28vw,560px)}
 .text p{max-width:none}
+/* side dots */
+.dots{display:none}
+@media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
+.dots a{position:relative;display:grid;place-items:center;width:28px;height:30px;text-decoration:none;--dot:var(--soft);--on:var(--link)}
+.dots a.dark{--dot:#fff;--on:#fff}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--dot);opacity:.5;transition:height .25s,opacity .25s,background .25s}
+.dots .dark i{box-shadow:0 0 0 1.5px #0a3a38;opacity:.75}
+.dots a:hover i{opacity:1}
+.dots a.on i{height:26px;opacity:1;background:var(--on)}
+.dots span{position:absolute;right:32px;top:50%;transform:translateY(-50%);padding:4px 10px;border-radius:4px;background:var(--deep);color:#fff;font-size:.875rem;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dots a:hover span{opacity:1}
+@media(prefers-reduced-motion:reduce){.dots i,.dots span{transition:none}}
+@media print{.dots{display:none}}
 </style>
 </head>
 <body>
@@ -137,7 +150,7 @@ canvas{height:clamp(240px,28vw,560px)}
 (()=>{const links=[...document.querySelectorAll('.bar a[href^="#"]')],secs=links.map(a=>document.querySelector(a.hash));let cur;
 function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
 if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(n===cur)return;cur=n;
-links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+links.forEach((a,i)=>i===(scrollY<8?0:n)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
 // Gold nanohole film: ruby nanoparticles settle into the holes, then stop.
@@ -169,6 +182,15 @@ function run(){if(!raf)raf=requestAnimationFrame(draw)}
 c.addEventListener('pointermove',e=>{const t=performance.now();if(t-last<90)return;last=t;const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
 let m=null,D=1e9;for(const h of holes){const d=(h.x-x)**2+(h.y-y)**2;if(d<D){D=d;m=h}}if(m&&!m.p&&D<(m.r*2.5)**2){add(m,still?-1e5:t);run()}});
 let w=0;new ResizeObserver(()=>{if(c.clientWidth!==w){w=c.clientWidth;cancelAnimationFrame(raf);raf=0;build()}}).observe(c)})();
+</script>
+<script id="dots-js">
+(()=>{const src=[...document.querySelectorAll('.bar a[href^="#"]')],hero=document.querySelector('.hero'),box=document.createElement('div');
+box.className='dots';box.setAttribute('aria-hidden','true'); // the top menu offers the same links to keyboards and screen readers
+const dots=src.map(l=>{const a=document.createElement('a'),s=document.createElement('span');a.href=l.getAttribute('href');a.tabIndex=-1;s.textContent=l.textContent;a.append(document.createElement('i'),s);box.append(a);return a});
+document.body.append(box);
+const sync=()=>{const edge=hero.getBoundingClientRect().bottom;dots.forEach((d,i)=>{const b=d.getBoundingClientRect();d.classList.toggle('dark',b.top+b.height/2<edge);d.classList.toggle('on',src[i].hasAttribute('aria-current'))})};
+new MutationObserver(sync).observe(document.querySelector('.bar'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()})();
 </script>
 </body>
 </html>
