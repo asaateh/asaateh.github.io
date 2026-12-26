@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Abtin Saateh</title>
+<meta name="description" content="Research projects and publications of Abtin Saateh in nanophotonic biosensing, 3D tumor models and droplet microfluidics.">
+<!-- Typeface: Schibsted Grotesk, SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.1/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--deep:#0a3a38;--paper:#fff;--ink:#12302f;--soft:#506866;--line:#d5dfdd;--gold:#d9a035;--link:#0b6660;--tint:#e3efec}
+@media (prefers-color-scheme:dark){:root{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero a{color:#fff}
+.menu{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #2b5a57}
+.bar{display:flex;gap:28px;font-size:16px;overflow-x:auto;scrollbar-width:none}
+.bar a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:15px 0 12px;border-bottom:3px solid transparent}
+.bar a:hover{color:#fff}.bar a[aria-current]{color:#fff;border-color:var(--gold)}
+.bar a:focus-visible{outline-offset:-4px}
+.intro{padding-top:clamp(56px,9vw,104px);position:relative}
+h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.lead{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.4;max-width:34em;margin-top:32px}
+canvas{display:block;width:100%;height:clamp(240px,34vw,400px);margin-top:12px;touch-action:pan-y}
+section{padding-top:88px}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:36px}
+h3{font-size:1.2rem;font-weight:650;line-height:1.35}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.row div p{color:var(--soft);max-width:36em;margin-top:8px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:4px 56px;padding:22px 0;border-top:1px solid var(--line)}
+.key{color:var(--soft);font-size:17px;font-weight:400;line-height:1.65}
+.row div p{margin-top:4px}
+.pubs li+li{margin-top:28px}
+.pubs li>a{font-weight:600;font-size:1.1rem;line-height:1.4}
+.pubs p{color:var(--soft);font-size:16px;margin-top:4px}.pubs strong{color:var(--ink);font-weight:650}
+.after{border-top:1px solid var(--line);padding-top:22px}
+footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
+@media(max-width:720px){.row{grid-template-columns:1fr}.wrap{padding-left:20px;padding-right:20px}section{padding-top:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px 64px;align-items:start}
+.bio p{max-width:36em;margin-top:18px;font-size:1.125rem;line-height:1.6;color:#dce8e6}
+.bio h1{font-size:clamp(3rem,8.6vw,6.4rem)}
+.bio .lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.38;color:#fff;margin-top:30px}
+.top{margin-top:0}
+.portrait{aspect-ratio:1;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+canvas{height:clamp(240px,36vw,440px);margin-top:20px}
+.text p{max-width:40em;font-size:1.125rem;line-height:1.65}.text p+p{margin-top:18px}
+.row div p:first-child{margin-top:0;color:var(--ink)}
+.pubs .sum{color:var(--ink);font-size:17px;max-width:40em;margin-top:6px}
+.intro{padding-top:clamp(48px,7vw,84px)}
+@media(max-width:920px){.top{grid-template-columns:1fr}.portrait{order:-1;width:min(200px,55vw)}}
+.bio .lead{text-wrap:balance}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:36px}
+.profiles h2{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #2b5a57;font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.4;color:#a9c4c0}
+.profiles li{padding:4px 0}
+.profiles a{font-weight:650;text-decoration:none}.profiles a:hover{text-decoration:underline}
+@media(max-width:480px){.profiles{grid-template-columns:1fr 1fr}}
+.hero .intro{padding-bottom:64px}
+.hero h1{font-size:clamp(3rem,8.6vw,6.4rem)}
+.hero p{max-width:36em;margin-top:22px;font-size:1.125rem;color:#dce8e6}
+section{padding-top:64px}h2{margin-bottom:24px}
+.row div p{margin-top:6px}
+/* fluid width */
+html{font-size:16px}
+body,.key{font-size:1rem}
+.wrap,.notice p.wrap{max-width:none;padding-left:max(clamp(20px,5vw,56px),calc((100% - clamp(1080px,66vw,1680px))/2));padding-right:max(clamp(20px,5vw,56px),calc((100% - clamp(1080px,66vw,1680px))/2))}
+.bar{font-size:.9375rem;gap:clamp(20px,2vw,44px)}
+.pubs p{font-size:.9375rem}.pubs .sum{font-size:1rem}.pubs li>a,h3{font-size:1.0625rem}h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}.bio p,.hero p,.text p{font-size:1rem}.bio .lead{font-size:clamp(1.3rem,2vw,1.65rem)}
+.row div p,.pubs .sum{max-width:none}
+@media(min-width:721px){.row{grid-template-columns:170px minmax(0,1fr);column-gap:36px}}
+@media(min-width:921px){.top{grid-template-columns:minmax(0,1fr) clamp(280px,20vw,400px);gap:40px clamp(48px,5vw,96px)}}
+.bio p,.hero p{max-width:none}
+.bio h1,.hero h1{font-size:clamp(2.6rem,5.6vw,5rem)}
+canvas{height:clamp(240px,28vw,560px)}
+.text p{max-width:none}
+/* drop-down menu */
+.menu{border-bottom-color:transparent}
+.cats{display:flex;gap:clamp(22px,2.6vw,48px)}
+.cats>li>a{display:block;color:#dce8e6;text-decoration:none;white-space:nowrap;padding:14px 0 11px;border-bottom:3px solid transparent}
+.cats>li>a:hover,.cats>li.open>a{color:#fff}.cats>li>a[aria-current]{color:#fff;border-color:var(--gold)}
+.sheet{position:absolute;left:0;right:0;top:100%;height:0;background:var(--deep);transition:height .38s cubic-bezier(.3,.8,.3,1);box-shadow:0 1px 0 #2b5a57}
+.panel{position:absolute;z-index:2;left:0;right:0;top:100%;visibility:hidden;opacity:0;padding-top:26px;padding-bottom:38px;max-height:calc(100vh - 56px);overflow-y:auto;transition:opacity .16s,visibility 0s .16s}
+.open>.panel{visibility:visible;opacity:1;transition:opacity .25s .06s}
+.tiles{display:flex;gap:clamp(12px,1.6vw,30px);font-size:inherit;overflow:visible}
+.tiles a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:12px 0 10px;border:0;border-radius:4px;color:#dce8e6;text-decoration:none;white-space:normal;font-size:.9375rem;font-weight:600;line-height:1.35;transform:translateY(-10px);opacity:0;transition:transform .2s,opacity .2s,color .15s}
+.open .tiles a{transform:none;opacity:1;transition:transform .42s cubic-bezier(.2,.8,.3,1) calc(.05s + var(--i)*.028s),opacity .3s calc(.05s + var(--i)*.028s),color .15s}
+.tiles a:hover,.tiles a[aria-current]{color:#fff}.tiles a:hover .lab{text-decoration:underline;text-underline-offset:.25em}
+.tiles svg,.tiles img{width:60px;height:60px;display:block;transition:transform .25s}.tiles svg{margin-left:-5px}.tiles img{border-radius:50%;object-fit:cover}
+.tiles a:hover svg,.tiles a:hover img,.tiles a:hover .yr{transform:scale(1.07)}
+.tiles .yr{height:60px;display:flex;align-items:center;font-size:clamp(1.5rem,2vw,2.1rem);font-weight:700;letter-spacing:-.03em;color:#fff;transform-origin:0 50%;transition:transform .25s}
+.tiles .note{font-weight:400;color:#c4d8d5}
+.few a{flex:0 1 215px}
+.veil{position:fixed;inset:0;z-index:4;background:rgba(4,24,23,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.show{opacity:1}
+@media(max-width:820px){.panel{padding-top:10px;padding-bottom:22px}.tiles{flex-direction:column;gap:0}.tiles a,.few a{flex:none;flex-direction:row;align-items:center;gap:18px;padding:9px 0;font-size:1.0625rem}.tiles svg,.tiles img{width:38px;height:38px;flex:none}.tiles .yr{height:38px;width:64px;font-size:1.35rem;flex:none}}
+@media(prefers-reduced-motion:reduce){.sheet,.panel,.tiles a,.tiles svg,.tiles img,.tiles .yr,.veil{transition:none!important}}
+@media(max-width:480px){.cats{gap:15px}.cats>li>a{font-size:.9rem}}
+/* section icons */
+.ico{display:flex;align-items:center;gap:16px}.ico svg{width:clamp(46px,4vw,58px);height:auto;flex:none;margin-left:-5px;stroke-width:2.4}
+/* research page */
+.role{color:var(--soft);margin-top:-14px}.intro2{margin:18px 0 30px;font-size:1.125rem;line-height:1.6}
+.proj{padding:26px 0;border-top:1px solid var(--line)}.proj h3{font-size:1.125rem;line-height:1.35}
+.proj .d{margin-bottom:12px}.proj .pubs{margin-top:20px}.proj .pubs li{padding-left:18px;border-left:3px solid var(--gold)}.proj .pubs li+li{margin-top:20px}
+@media(min-width:821px){.proj{display:grid;grid-template-columns:minmax(170px,22%) minmax(0,1fr);column-gap:36px}}
+@media(max-width:820px){.proj h3{margin-bottom:10px}}
+main>.after{margin-top:20px}
+/* page transitions */
+@view-transition{navigation:auto}
+.menu{view-transition-name:menu}
+::view-transition-group(menu){z-index:2}
+::view-transition-old(menu),::view-transition-new(menu){animation-duration:.3s}
+::view-transition-old(root){animation:pg-out .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:pg-in .52s cubic-bezier(.2,.8,.3,1) .12s both}
+@keyframes pg-out{to{opacity:0;transform:translateY(-18px)}}
+@keyframes pg-in{from{opacity:0;transform:translateY(44px)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* side dots */
+.dots{display:none}
+@media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
+.dots a{position:relative;display:grid;place-items:center;width:28px;height:30px;text-decoration:none;--dot:var(--soft);--on:var(--link)}
+.dots a.dark{--dot:#fff;--on:#fff}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--dot);opacity:.5;transition:height .25s,opacity .25s,background .25s}
+.dots .dark i{box-shadow:0 0 0 1.5px #0a3a38;opacity:.75}
+.dots a:hover i{opacity:1}
+.dots a.on i{height:26px;opacity:1;background:var(--on)}
+.dots span{position:absolute;right:32px;top:50%;transform:translateY(-50%);padding:4px 10px;border-radius:4px;background:var(--deep);color:#fff;font-size:.875rem;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dots a:hover span{opacity:1}
+@media(prefers-reduced-motion:reduce){.dots i,.dots span{transition:none}}
+@media print{.dots{display:none}}
+</style>
+</head>
+<body>
+<div class="menu"><nav class="wrap" aria-label="Main"><ul class="cats">
+<li><a href="../" aria-expanded="false">About</a>
+<div class="panel wrap"><div class="tiles"><a href="../#top" data-l="Introduction" style="--i:0"><img src="../photo.jpg" alt="" width="64" height="64"><span class="lab">Introduction</span></a><a href="../#research" data-l="What I do" style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 10h12M29 10v15L15 49a5 5 0 0 0 4 7h26a5 5 0 0 0 4-7L35 25V10"/><path d="M21 41h22" stroke="#d9a035"/><circle cx="29" cy="48" r="2.6" fill="#d9a035" stroke="none"/><circle cx="37" cy="46" r="2" fill="#d9a035" stroke="none"/></svg><span class="lab">What I do</span></a><a href="../#publications" data-l="Publications" style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10"/><path d="M25 28h16M25 36h16M25 44h9" stroke="#d9a035"/></svg><span class="lab">Publications</span></a><a href="../#teaching" data-l="Teaching" style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 9h33v29H33"/><path d="M36 17h15M41 24h10" stroke="#d9a035"/><circle cx="14" cy="17" r="6.5"/><path d="M5 56V37a8 8 0 0 1 8-8h5l13-7"/><path d="M23 32v24M14 56V44"/><circle cx="33.5" cy="20.5" r="2.4" fill="#d9a035" stroke="none"/></svg><span class="lab">Teaching</span></a><a href="../#education" data-l="Education" style="--i:4"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14L6 26l26 12 26-12z"/><path d="M17 32v13c8 7 22 7 30 0V32"/><path d="M58 26v16" stroke="#d9a035"/><circle cx="58" cy="46" r="3" fill="#d9a035" stroke="none"/></svg><span class="lab">Education</span></a><a href="../#awards" data-l="Awards" style="--i:5"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8l7 17M42 8l-7 17"/><circle cx="32" cy="40" r="15"/><path d="M32 31l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3-5.7-3.1-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z" fill="#d9a035" stroke="none"/></svg><span class="lab">Awards</span></a><a href="../#outside" data-l="Outside the lab" style="--i:6"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 53l19-31 11 17 6-9 18 23z"/><path d="M18 32l6 5 5-6"/><circle cx="47" cy="16" r="6" fill="#d9a035" stroke="none"/></svg><span class="lab">Outside the lab</span></a></div></div></li>
+<li><a href="#top" aria-current=page aria-expanded="false">Research</a>
+<div class="panel wrap"><div class="tiles bar few"><a href="#top" data-l="Overview" style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 10h12M29 10v15L15 49a5 5 0 0 0 4 7h26a5 5 0 0 0 4-7L35 25V10"/><path d="M21 41h22" stroke="#d9a035"/><circle cx="29" cy="48" r="2.6" fill="#d9a035" stroke="none"/><circle cx="37" cy="46" r="2" fill="#d9a035" stroke="none"/></svg><span class="lab">Overview</span></a><a href="#epfl" data-l="Nanophotonic biosensors, EPFL" style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="22" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="32" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="42" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="17" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="27" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="37" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="47" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="12" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="22" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="32" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="42" cy="50" rx="3" ry="2" stroke="#d9a035"/><circle cx="24" cy="20" r="6" fill="#d8405e" stroke="none"/><circle cx="43" cy="13" r="4" fill="#d8405e" stroke="none"/><path d="M24 28v3"/></svg><span class="lab">Nanophotonic biosensors, EPFL</span></a><a href="#delft" data-l="3D tumor models, TU Delft" style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="24" r="9"/><circle cx="41" cy="29" r="9"/><circle cx="24" cy="41" r="9"/><circle cx="39" cy="45" r="8"/><circle cx="26" cy="24" r="2.6" fill="#d8405e" stroke="none"/><circle cx="41" cy="29" r="2.6" fill="#d8405e" stroke="none"/><circle cx="24" cy="41" r="2.6" fill="#d8405e" stroke="none"/><circle cx="39" cy="45" r="2.6" fill="#d8405e" stroke="none"/><path d="M50 14l7-6M55 47l6 4M10 13l-6-5" stroke="#d9a035"/></svg><span class="lab">3D tumor models, TU Delft</span></a><a href="#ankara" data-l="Droplet microfluidics, Bilkent" style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h56M4 40h56"/><rect x="8" y="23" width="18" height="12" rx="6" fill="currentColor"/><rect x="38" y="23" width="18" height="12" rx="6" fill="currentColor"/><path d="M24 46h4M31 46h4M38 46h4" stroke="#d9a035" stroke-width="4"/><path d="M4 56h16c3 0 3-5 6-5s3 9 6 9 3-4 6-4h22" stroke="#d8405e"/></svg><span class="lab">Droplet microfluidics, Bilkent</span></a></div></div></li>
+<li><a href="../news/" aria-expanded="false">News</a>
+<div class="panel wrap"><div class="tiles"><a href="../news/#top" data-l="All news" style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h40v36a5 5 0 0 0 5 5H13a5 5 0 0 1-5-5z"/><path d="M48 26h9v24a5 5 0 0 1-9 0"/><path d="M16 24h24" stroke="#d9a035"/><path d="M16 33h10v12H16zM32 33h8M32 40h8M32 46h8"/></svg><span class="lab">All news</span></a><a href="../news/#y2026" data-l="2026" style="--i:1"><span class=yr>2026</span><span class="lab note">JACS paper and public defense</span></a><a href="../news/#y2025" data-l="2025" style="--i:2"><span class=yr>2025</span><span class="lab note">Private PhD defense</span></a><a href="../news/#y2024" data-l="2024" style="--i:3"><span class=yr>2024</span><span class="lab note">Hot Paper in Angewandte</span></a><a href="../news/#y2023" data-l="2023" style="--i:4"><span class=yr>2023</span><span class="lab note">A sensor for sepsis</span></a><a href="../news/#y2022" data-l="2022" style="--i:5"><span class=yr>2022</span><span class="lab note">Three SensUs prizes</span></a><a href="../news/#y2021" data-l="2021" style="--i:6"><span class=yr>2021</span><span class="lab note">Joining CONSENSE</span></a><a href="../news/#y2019" data-l="2019" style="--i:7"><span class=yr>2019</span><span class="lab note">Lab on a Chip cover</span></a></div></div></li>
+<li><a href="../explained/" aria-expanded="false">Science in plain words</a>
+<div class="panel wrap"><div class="tiles few"><a href="../explained/#top" data-l="All posts" style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h48v32H30L18 55V44H8z"/><path d="M18 23h28M18 32h18" stroke="#d9a035"/></svg><span class="lab">All posts</span></a><a href="../explained/#blood" data-l="When too much looks like too little" style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 54V43l-8-9M18 43l8-9M46 54V43l-8-9M46 43l8-9M18 14v7l-7 8M18 21l7 8"/><path d="M4 56h56" stroke="#d9a035"/><circle cx="18" cy="31" r="5" fill="#d8405e" stroke="none"/><circle cx="46" cy="31" r="5" fill="#d8405e" stroke="none"/><circle cx="18" cy="11" r="7" fill="#d9a035" stroke="none"/></svg><span class="lab">When too much looks like too little</span></a><a href="../explained/#reset" data-l="A sensor that can start over" style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20a22 22 0 1 0 4 14"/><path d="M52 8v13H39"/><path d="M27 42q5-5 0-10t0-10M37 42q5-5 0-10t0-10" stroke="#d8405e"/></svg><span class="lab">A sensor that can start over</span></a><a href="../explained/#droplets" data-l="Feeling droplets instead of filming them" style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h56M4 40h56"/><rect x="8" y="23" width="18" height="12" rx="6" fill="currentColor"/><rect x="38" y="23" width="18" height="12" rx="6" fill="currentColor"/><path d="M24 46h4M31 46h4M38 46h4" stroke="#d9a035" stroke-width="4"/><path d="M4 56h16c3 0 3-5 6-5s3 9 6 9 3-4 6-4h22" stroke="#d8405e"/></svg><span class="lab">Feeling droplets instead of filming them</span></a></div></div></li>
+</ul></nav><div class="sheet"></div></div>
+<div class="veil"></div>
+<header class="hero" id="top"><div class="wrap intro"><h1>Research</h1>
+<p>Biosensors, bioassays and microfluidics, from surface chemistry to signal.</p></div></header>
+<main class="wrap">
+<section id="epfl"><h2 class="ico"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="22" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="32" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="42" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="17" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="27" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="37" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="47" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="12" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="22" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="32" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="42" cy="50" rx="3" ry="2" stroke="#d9a035"/><circle cx="24" cy="20" r="6" fill="#d8405e" stroke="none"/><circle cx="43" cy="13" r="4" fill="#d8405e" stroke="none"/><path d="M24 28v3"/></svg><span>Nanophotonic biosensors</span></h2><p class="role">PhD, <a href="https://www.epfl.ch/labs/bios/" target="_blank" rel="noopener">Bionanophotonic Systems Laboratory</a>, EPFL, Lausanne</p><p class="intro2">My doctoral work asked how far optical biosensors can go beyond a single endpoint reading. I developed assays for nucleic acids and proteins on plasmonic and dielectric nanostructures, and used time-resolved and single-particle readouts to extend what one surface can measure.</p>
+<div class="proj"><h3>Kinetic digital immunoassays</h3><div><p class="d">In one-step sandwich assays, excess analyte saturates both capture and detection antibodies and the endpoint signal drops. This hook effect makes high and low concentrations indistinguishable. We imaged individual gold nanoparticle reporters binding to gold nanohole arrays and fitted their time courses to mass-transport-limited and reaction-limited models. The fit residuals identify the regime, so the hook region becomes quantitative.</p><p class="d">The same framework classifies and decouples cross-reactivity between assays. Applied to IL-2, IL-6, IFN&#8209;&gamma; and CRP in unprocessed human serum, it covered concentrations spanning nine orders of magnitude in total, without sample splitting or analyte-specific dilution.</p><ul class="pubs"><li><a href="https://doi.org/10.1021/jacs.5c17838" target="_blank" rel="noopener">Kinetic Profiling in One-Step Digital Immunoassays Enables Multiplex Quantification across an Ultrabroad Dynamic Range</a><p><strong>A. Saateh</strong>, R. Allamehnejad, W. Yang, Y.-C. Liu, G. V. Tolstonog, H. Altug</p><p><em>Journal of the American Chemical Society</em> 148, 5253-5263, 2026</p></li></ul></div></div>
+<div class="proj"><h3>Digital sensing with silicon Mie voids</h3><div><p class="d">Mie voids are air cavities in a high-index dielectric that confine resonant light in the void itself, where the analyte is. We used periodic arrays of silicon Mie voids to detect single gold nanoparticles captured by a protein biomarker, inside and between the voids, and counted them with a convolutional neural network. The assay reached a detection limit of about 1.84 pg/mL for IL-6. The chips are made by deep-ultraviolet lithography, which makes them suitable for wafer-scale production.</p><ul class="pubs"><li><a href="https://doi.org/10.1038/s41467-026-79876-w" target="_blank" rel="noopener">Digital nanophotonic biosensing empowered by silicon Mie voids</a><p>D. Riabov, <strong>A. Saateh</strong>, W. Yang, I. Sinev, Y. Kivshar, H. Altug</p><p><em>Nature Communications</em>, 2026</p><p class=sum>Also available on <a href="https://arxiv.org/abs/2604.01182" target="_blank" rel="noopener">arXiv</a>.</p></li></ul></div></div>
+<div class="proj"><h3>Continuous biosensing</h3><div><p class="d">High-affinity receptors give sensitivity but release their target slowly, which conflicts with continuous measurement. We addressed this with active regeneration. Buffer conditions were optimized with the Taguchi method to reset an oligonucleotide sensor in under one minute. It reached picomolar detection limits with gold nanoparticle enhancement, ran up to 100 sampling cycles in a day, and stayed stable for up to nine days in buffer and human serum.</p><p class="d">With partners in the CONSENSE network we also worked on the complementary route, reversible single-molecule sensing with a dynamic nanoparticle-on-film construct that needs no regeneration and reaches sub-picomolar concentrations in complex matrices. A joint Perspective reviews what continuous monitoring of acute inflammation would require in the clinic, from biomarkers to receptors and sampling.</p><ul class="pubs"><li><a href="https://doi.org/10.1002/anie.202410076" target="_blank" rel="noopener">Long-Term and Continuous Plasmonic Oligonucleotide Monitoring Enabled by Regeneration Approach</a><p><strong>A. Saateh</strong>, S. Ansaryan, J. Gao, L. Oliveira de Miranda, P. Zijlstra, H. Altug</p><p><em>Angewandte Chemie International Edition</em> 63, e202410076, 2024</p><p class=sum><strong>Hot Paper in Analytical Chemistry.</strong></p></li><li><a href="https://doi.org/10.1021/acssensors.4c02569" target="_blank" rel="noopener">Continuous Biosensing to Monitor Acute Systemic Inflammation, a Diagnostic Need for Therapeutic Guidance</a><p>G. Gouveia*, <strong>A. Saateh*</strong>, A. Swietlikowska, C. Scarpellini, E. Tsang, H. Altug, M. Merkx, et al.</p><p><em>ACS Sensors</em> 10, 4-14, 2025</p></li><li><a href="https://doi.org/10.26434/chemrxiv-2025-mdd7v-v2" target="_blank" rel="noopener">A dynamic nanoparticle-on-film biosensor for sub-picomolar continuous monitoring in complex matrices with single-molecule resolution</a><p>L. Oliveira de Miranda, M. Dolci, K. Sergelen, C. Scarpellini, A. Dillen, <strong>A. Saateh</strong>, J. Yan, J. Lammertyn, H. Altug, P. Zijlstra</p><p><em>ChemRxiv</em>, preprint, 2025</p></li></ul></div></div>
+<div class="proj"><h3>Gold nanoparticle conjugates and assemblies</h3><div><p class="d">Nanoparticle reporters are only as good as their surface chemistry. We introduced the Assembly Degree Metric, a UV-vis measure based on plasmon peak shift and broadening, to quantify DNA conjugation on spherical and star-shaped particles of 50 to 80 nm, validated it against dynamic light scattering and electron microscopy, and used the monodisperse conjugates for SPR sensing.</p><p class="d">In a collaboration led by Tsinghua University, gold nanoparticles were assembled on polymer single-crystal templates with gaps below 2 nm. The resulting SERS substrates gave a 28-fold higher signal than a commercial monolayer substrate with 98% less particle coverage.</p><ul class="pubs"><li><a href="https://doi.org/10.1016/j.surfin.2025.108387" target="_blank" rel="noopener">Quantitative evaluation of biomolecule-gold nanoparticle conjugation with varying morphologies and application of monodispersed conjugates for SPR biosensing</a><p>J. Gao*, <strong>A. Saateh*</strong>, J. Xu, H. Altug</p><p><em>Surfaces and Interfaces</em> 82, 108387, 2026</p></li><li><a href="https://doi.org/10.1021/acsami.5c13180" target="_blank" rel="noopener">High-Throughput Fabrication of Microscale Gold Nanoparticle Superstructures with Tunable Plasmonic Coupling for Ultrasensitive SERS Detection</a><p>J. Gao, Y. Liu, S. Zhou, Q. Liu, <strong>A. Saateh</strong>, H. Altug, T. Wang, B. Guo, J. Xu</p><p><em>ACS Applied Materials &amp; Interfaces</em> 17, 51032-51042, 2025</p></li></ul></div></div>
+</section>
+<section id="delft"><h2 class="ico"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="24" r="9"/><circle cx="41" cy="29" r="9"/><circle cx="24" cy="41" r="9"/><circle cx="39" cy="45" r="8"/><circle cx="26" cy="24" r="2.6" fill="#d8405e" stroke="none"/><circle cx="41" cy="29" r="2.6" fill="#d8405e" stroke="none"/><circle cx="24" cy="41" r="2.6" fill="#d8405e" stroke="none"/><circle cx="39" cy="45" r="2.6" fill="#d8405e" stroke="none"/><path d="M50 14l7-6M55 47l6 4M10 13l-6-5" stroke="#d9a035"/></svg><span>3D tumor models</span></h2><p class="role">Researcher, <a href="https://tudelft.nl/tnw/over-faculteit/afdelingen/chemical-engineering/principal-investigators/pouyan-boukany/pouyan-boukany-group" target="_blank" rel="noopener">Boukany group</a>, TU Delft</p><p class="intro2">At TU Delft I moved from devices to cells and worked on cancer cell spheroids as models of tumor invasion, with a focus on image analysis supported by machine learning.</p>
+<div class="proj"><h3>Cancer cell invasion in hydrogels</h3><div><p class="d">Flat cell cultures miss the architecture and signaling of a tumor. The platform combines functional microbuckets with hydrogels that mimic the extracellular matrix. It forms spheroids of controlled size, releases the cytokine TGF-&beta; in a controlled way, and lets single-cell and collective migration be followed during the epithelial-mesenchymal transition.</p><ul class="pubs"><li><a href="https://doi.org/10.1002/smll.202107757" target="_blank" rel="noopener">A Programmable Multifunctional 3D Cancer Cell Invasion Micro Platform</a><p>Q. Liu, A. Muralidharan, <strong>A. Saateh</strong>, Z. Ding, P. ten Dijke, P. E. Boukany</p><p><em>Small</em> 18, 2107757, 2022</p></li></ul></div></div>
+</section>
+<section id="ankara"><h2 class="ico"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h56M4 40h56"/><rect x="8" y="23" width="18" height="12" rx="6" fill="currentColor"/><rect x="38" y="23" width="18" height="12" rx="6" fill="currentColor"/><path d="M24 46h4M31 46h4M38 46h4" stroke="#d9a035" stroke-width="4"/><path d="M4 56h16c3 0 3-5 6-5s3 9 6 9 3-4 6-4h22" stroke="#d8405e"/></svg><span>Droplet microfluidics</span></h2><p class="role">MSc, <a href="https://www.oulu.fi/en/research-groups/elbuken-lab-microfluidics-and-biosensor-research-group" target="_blank" rel="noopener">Elbuken Lab</a>, Bilkent University, Ankara</p><p class="intro2">My master&rsquo;s research was about making droplets uniform, and knowing that they are while the experiment is still running.</p>
+<div class="proj"><h3>Real-time impedimetric droplet measurement</h3><div><p class="d">iDM measures droplet size and velocity with coplanar electrodes in differential mode. Three-dimensional finite element simulations link the impedance signal to droplet size and led to design rules for the electrodes. With live statistics we synthesized particles at a predefined monodispersity limit, and compared the settling time of syringe and pressure pumps.</p><ul class="pubs"><li><a href="https://doi.org/10.1039/c9lc00641a" target="_blank" rel="noopener">Real-time impedimetric droplet measurement (iDM)</a><p><strong>A. Saateh</strong>, A. Kalantarifard, O. T. Celik, M. Asghari, M. Serhatlioglu, C. Elbuken</p><p><em>Lab on a Chip</em> 19, 3815-3824, 2019</p><p class=sum><strong>Featured on the journal cover.</strong> <a href="../idm/" target="_blank" rel="noopener">Explore the iDM project</a>.</p></li></ul></div></div>
+<div class="proj"><h3>Limits of droplet monodispersity</h3><div><p class="d">How uniform can droplets get? An analytical model based on an electrical circuit analogy describes how system dynamics and external disturbances affect droplet size. It gives design guidelines for ultra-monodisperse generation, which were tested with a T-junction device.</p><ul class="pubs"><li><a href="https://doi.org/10.1016/j.ces.2020.116093" target="_blank" rel="noopener">Theoretical and experimental limits of monodisperse droplet generation</a><p>A. Kalantarifard, E. Alizadeh-Haghighi, <strong>A. Saateh</strong>, C. Elbuken</p><p><em>Chemical Engineering Science</em> 229, 116093, 2021</p></li></ul></div></div>
+<div class="proj"><h3>Sensing in droplets</h3><div><p class="d">Droplets can also be the assay. On superhydrophilic patterns within a superhydrophobic surface, evaporation concentrates the sample and speeds up the reaction, which allowed detection of glucose down to 130 &micro;M and DNA down to 200 fM from very small volumes. A review compares label-free detection methods across droplet platforms.</p><ul class="pubs"><li><a href="https://doi.org/10.1021/acsomega.8b00389" target="_blank" rel="noopener">Evaporation-Induced Biomolecule Detection on Versatile Superhydrophilic Patterned Surfaces: Glucose and DNA Assay</a><p>P. Beyazkilic, <strong>A. Saateh</strong>, M. Bayindir, C. Elbuken</p><p><em>ACS Omega</em> 3, 13503-13509, 2018</p></li><li><a href="https://doi.org/10.3390/chemosensors6020023" target="_blank" rel="noopener">Label-Free Sensing in Microdroplet-Based Microfluidic Systems</a><p>A. Kalantarifard, <strong>A. Saateh</strong>, C. Elbuken</p><p><em>Chemosensors</em> 6, 23, 2018</p></li></ul></div></div>
+</section>
+<p class="after">* Shared first authorship. Profiles on <a href="https://orcid.org/0000-0002-0768-237X" target="_blank" rel="noopener">ORCID</a> and <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+</main>
+<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026</div></footer>
+<script>
+// Marks the section being read in the fixed menu.
+(()=>{const links=[...document.querySelectorAll('.bar a[href^="#"]')],secs=links.map(a=>document.querySelector(a.hash));let cur;
+function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(scrollY<80)n=0;if(n===cur)return;cur=n;
+links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
+</script>
+<script id="menu-js">
+// Drop-down panels: hover with a mouse, tap on touch screens, Down arrow on a keyboard.
+(()=>{const menu=document.querySelector('.menu'),sheet=menu.querySelector('.sheet'),veil=document.querySelector('.veil'),items=[...menu.querySelectorAll('.cats>li')];let open=null,t,touch=false;
+const size=()=>{sheet.style.height=open?open.querySelector('.panel').offsetHeight+'px':'0'};
+function show(li){clearTimeout(t);if(li===open)return;open=li;items.forEach(x=>{x.classList.toggle('open',x===li);x.firstElementChild.setAttribute('aria-expanded',x===li)});size();veil.classList.toggle('show',!!li)}
+const later=(li,ms)=>{clearTimeout(t);t=setTimeout(()=>show(li),ms)};
+items.forEach(li=>{const a=li.firstElementChild;
+li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')later(li,open?60:110)});
+a.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'});
+a.addEventListener('click',e=>{if(touch){e.preventDefault();show(li===open?null:li);touch=false}else show(null)});
+a.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();show(li);li.querySelector('.tiles a').focus()}});
+li.querySelector('.panel').addEventListener('click',e=>{if(e.target.closest('a'))show(null)})});
+menu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later(null,220)});
+menu.addEventListener('focusout',e=>{if(open&&e.relatedTarget&&!open.contains(e.relatedTarget))show(null)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open){const a=open.firstElementChild;show(null);a.focus()}});
+document.addEventListener('pointerdown',e=>{if(open&&!menu.contains(e.target))show(null)});
+addEventListener('resize',size)})();
+</script>
+<script id="dots-js">
+(()=>{const src=[...document.querySelectorAll('.bar a[href^="#"]')],hero=document.querySelector('.hero'),box=document.createElement('div');
+box.className='dots';box.setAttribute('aria-hidden','true'); // the top menu offers the same links to keyboards and screen readers
+const dots=src.map(l=>{const a=document.createElement('a'),s=document.createElement('span');a.href=l.getAttribute('href');a.tabIndex=-1;s.textContent=l.dataset.l||l.textContent;a.append(document.createElement('i'),s);box.append(a);return a});
+document.body.append(box);
+const sync=()=>{const edge=hero.getBoundingClientRect().bottom;dots.forEach((d,i)=>{const b=d.getBoundingClientRect();d.classList.toggle('dark',b.top+b.height/2<edge);d.classList.toggle('on',src[i].hasAttribute('aria-current'))})};
+new MutationObserver(sync).observe(document.querySelector('.bar'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()})();
+</script>
+</body>
+</html>
