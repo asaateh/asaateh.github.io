@@ -217,7 +217,7 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 </main>
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
 <script id="gal-js">
-// Shows the newest public Flickr photos (up to 20). The feed loads only when the section comes near.
+// Shows the newest public Flickr photos (up to 20). The feed loads when the section comes near, or shortly after the page is ready.
 (()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),pic=big.querySelector('img'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0;
 const size=(u,c)=>u.replace(/_m\.(jpg|png|gif)$/,'_'+c+'.$1');
 // Camera file names such as DSC01784 are not shown as titles.
@@ -232,7 +232,8 @@ prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);big.querySelector('.shut
 big.addEventListener('click',e=>{if(e.target.classList.contains('pic'))big.close()});
 big.addEventListener('keydown',e=>{if(list.length>1&&e.key==='ArrowLeft')show(at-1);if(list.length>1&&e.key==='ArrowRight')show(at+1)});
 let x0=null;big.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});big.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(list.length>1&&Math.abs(d)>50)show(at+(d<0?1:-1))});
-new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const f=document.createElement('script');f.src='https://www.flickr.com/services/feeds/photos_public.gne?id=26871741@N02&format=json&jsoncallback=flickrPhotos';f.onerror=()=>{gal.hidden=true};document.head.append(f)},{rootMargin:'900px'}).observe(document.getElementById('outside'))})();
+let asked=false;const load=()=>{if(asked)return;asked=true;const f=document.createElement('script');f.src='https://www.flickr.com/services/feeds/photos_public.gne?id=26871741@N02&format=json&jsoncallback=flickrPhotos';f.onerror=()=>{gal.hidden=true};document.head.append(f)};
+new IntersectionObserver(e=>{if(e[0].isIntersecting)load()},{rootMargin:'900px'}).observe(document.getElementById('outside'));setTimeout(load,2500)})();
 </script>
 <script id="focus-js">
 // Sections away from the reading position fade softly. Nothing moves by itself.
