@@ -176,8 +176,8 @@ main p,main li,figcaption{max-width:none}main p,main li{font-size:1rem}section h
 // Marks the section being read in the fixed menu.
 (()=>{const links=[...document.querySelectorAll('.bar a[href^="#"]')],secs=links.map(a=>document.querySelector(a.hash));let cur;
 function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
-if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(n===cur)return;cur=n;
-links.forEach((a,i)=>i===(scrollY<8?0:n)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(scrollY<8)n=0;if(n===cur)return;cur=n;
+links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
 </script>
