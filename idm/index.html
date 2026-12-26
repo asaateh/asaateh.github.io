@@ -101,6 +101,11 @@ canvas{height:clamp(240px,28vw,560px)}
 .text p{max-width:none}
 main p,main li,figcaption{max-width:none}main p,main li{font-size:1rem}section h3{font-size:1.2rem}main figure{max-width:min(100%,64rem)}figcaption{font-size:.95rem}
 @media(min-width:1000px){main section{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:36px}main section>*{grid-column:2;min-width:0}main section>h2{grid-column:1;grid-row:1/span 60;font-size:clamp(1.4rem,1.8vw,1.8rem)}main section>h2+*{margin-top:0}main section>h2+ol>li:first-child{margin-top:0}}
+.yt{position:relative;display:block;max-width:min(100%,64rem);aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.yt b{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--gold);transition:transform .15s}
+.yt b::after{content:"";position:absolute;left:30px;top:23px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #0a2a29}
+a.yt:hover b{transform:scale(1.08)}
 /* side dots */
 .dots{display:none}
 @media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
@@ -117,7 +122,7 @@ main p,main li,figcaption{max-width:none}main p,main li{font-size:1rem}section h
 </style>
 </head>
 <body>
-<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="../">Abtin Saateh</a><a href="#top">iDM</a><a href="#start">Get started</a><a href="#use">How to use</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#paper">Paper</a></div></nav>
+<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="../">Abtin Saateh</a><a href="#top">iDM</a><a href="#video">Demo</a><a href="#start">Get started</a><a href="#use">How to use</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#paper">Paper</a></div></nav>
 <header class="hero" id="top"><div class="notice"><p class="wrap">This page replaces the original iDM website, impedimetric-droplet.weebly.com, which went offline when Weebly ended its service in T&uuml;rkiye.</p></div><div class="wrap intro"><div class="top">
 <div class="bio"><h1>iDM</h1>
 <p class="lead">Impedimetric Droplet Measurement</p>
@@ -126,6 +131,9 @@ main p,main li,figcaption{max-width:none}main p,main li{font-size:1rem}section h
 <img src="cover.jpg" width="776" height="436" alt="Illustration of droplets passing through an iDM scanner before particle synthesis">
 </div></div></header>
 <main class="wrap">
+<section id="video"><h2>Watch the demo</h2>
+<a class="yt" href="https://www.youtube.com/watch?v=EdUxFVipfOI" target="_blank" rel="noopener" aria-label="Play the iDM demo video, 56 seconds"><img src="https://i.ytimg.com/vi/EdUxFVipfOI/maxresdefault.jpg" alt=""><b></b></a>
+</section>
 <section id="start"><h2>Get started</h2>
 <ol><li>Set the frequency, sample rate and voltage. The recommended values are set by default.</li><li>Set the detection thresholds.</li><li>Set your electrode configuration.</li><li>iDM is ready to go.</li></ol>
 <h3>What you need</h3>
@@ -180,6 +188,12 @@ if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;
 links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
+</script>
+<script>
+// Loads the YouTube player inside the page only when the visitor presses play.
+document.querySelector('a.yt').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='yt';
+f.src='https://www.youtube-nocookie.com/embed/EdUxFVipfOI?autoplay=1&rel=0&playsinline=1';f.title='iDM demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+d.append(f);e.currentTarget.replaceWith(d);f.focus()});
 </script>
 <script id="dots-js">
 (()=>{const src=[...document.querySelectorAll('.bar a[href^="#"]')],hero=document.querySelector('.hero'),box=document.createElement('div');
