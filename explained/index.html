@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In plain words | Abtin Saateh</title>
+<meta name="description" content="Three research papers on biosensors and droplets, explained in plain words by Abtin Saateh, with why each one matters.">
+<!-- Typeface: Schibsted Grotesk, SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.1/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--deep:#0a3a38;--paper:#fff;--ink:#12302f;--soft:#506866;--line:#d5dfdd;--gold:#d9a035;--link:#0b6660;--tint:#e3efec}
+@media (prefers-color-scheme:dark){:root{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero a{color:#fff}
+.menu{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #2b5a57}
+.bar{display:flex;gap:28px;font-size:16px;overflow-x:auto;scrollbar-width:none}
+.bar a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:15px 0 12px;border-bottom:3px solid transparent}
+.bar a:hover{color:#fff}.bar a[aria-current]{color:#fff;border-color:var(--gold)}
+.bar a:focus-visible{outline-offset:-4px}
+.intro{padding-top:clamp(56px,9vw,104px);position:relative}
+h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.lead{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.4;max-width:34em;margin-top:32px}
+canvas{display:block;width:100%;height:clamp(240px,34vw,400px);margin-top:12px;touch-action:pan-y}
+section{padding-top:88px}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:36px}
+h3{font-size:1.2rem;font-weight:650;line-height:1.35}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.row div p{color:var(--soft);max-width:36em;margin-top:8px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:4px 56px;padding:22px 0;border-top:1px solid var(--line)}
+.key{color:var(--soft);font-size:17px;font-weight:400;line-height:1.65}
+.row div p{margin-top:4px}
+.pubs li+li{margin-top:28px}
+.pubs li>a{font-weight:600;font-size:1.1rem;line-height:1.4}
+.pubs p{color:var(--soft);font-size:16px;margin-top:4px}.pubs strong{color:var(--ink);font-weight:650}
+.after{border-top:1px solid var(--line);padding-top:22px}
+footer{margin-top:96px;background:var(--deep);color:#c4d8d5;padding:28px 0}
+@media(max-width:720px){.row{grid-template-columns:1fr}.wrap{padding-left:20px;padding-right:20px}section{padding-top:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px 64px;align-items:start}
+.bio p{max-width:36em;margin-top:18px;font-size:1.125rem;line-height:1.6;color:#dce8e6}
+.bio h1{font-size:clamp(3rem,8.6vw,6.4rem)}
+.bio .lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.38;color:#fff;margin-top:30px}
+.top{margin-top:0}
+.portrait{aspect-ratio:1;background:#124c49;color:#a9c4c0;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+canvas{height:clamp(240px,36vw,440px);margin-top:20px}
+.text p{max-width:40em;font-size:1.125rem;line-height:1.65}.text p+p{margin-top:18px}
+.row div p:first-child{margin-top:0;color:var(--ink)}
+.pubs .sum{color:var(--ink);font-size:17px;max-width:40em;margin-top:6px}
+.intro{padding-top:clamp(48px,7vw,84px)}
+@media(max-width:920px){.top{grid-template-columns:1fr}.portrait{order:-1;width:min(200px,55vw)}}
+.bio .lead{text-wrap:balance}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:36px}
+.profiles h2{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #2b5a57;font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.4;color:#a9c4c0}
+.profiles li{padding:4px 0}
+.profiles a{font-weight:650;text-decoration:none}.profiles a:hover{text-decoration:underline}
+@media(max-width:480px){.profiles{grid-template-columns:1fr 1fr}}
+.hero .intro{padding-bottom:64px}
+.hero h1{font-size:clamp(3rem,8.6vw,6.4rem)}
+.hero p{max-width:36em;margin-top:22px;font-size:1.125rem;color:#dce8e6}
+section{padding-top:64px}h2{margin-bottom:24px}
+.row div p{margin-top:6px}
+/* fluid width */
+html{font-size:16px}
+body,.key{font-size:1rem}
+.wrap,.notice p.wrap{max-width:none;padding-left:max(clamp(20px,5vw,56px),calc((100% - clamp(1080px,66vw,1680px))/2));padding-right:max(clamp(20px,5vw,56px),calc((100% - clamp(1080px,66vw,1680px))/2))}
+.bar{font-size:.9375rem;gap:clamp(20px,2vw,44px)}
+.pubs p{font-size:.9375rem}.pubs .sum{font-size:1rem}.pubs li>a,h3{font-size:1.0625rem}h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}.bio p,.hero p,.text p{font-size:1rem}.bio .lead{font-size:clamp(1.3rem,2vw,1.65rem)}
+.row div p,.pubs .sum{max-width:none}
+@media(min-width:721px){.row{grid-template-columns:170px minmax(0,1fr);column-gap:36px}}
+@media(min-width:921px){.top{grid-template-columns:minmax(0,1fr) clamp(280px,20vw,400px);gap:40px clamp(48px,5vw,96px)}}
+.bio p,.hero p{max-width:none}
+.bio h1,.hero h1{font-size:clamp(2.6rem,5.6vw,5rem)}
+canvas{height:clamp(240px,28vw,560px)}
+.text p{max-width:none}
+/* plain-word posts */
+.post h2{margin-bottom:10px;text-wrap:balance}.post .from{color:var(--soft);margin-bottom:28px}
+.post h3{margin:26px 0 6px}.post p+p{margin-top:12px}
+.post svg{display:block;width:100%;height:auto;background:var(--tint);border-radius:4px}
+.post svg text{font:500 17.5px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.post .last{margin-top:26px}
+@media(min-width:1000px){.post .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(40px,4vw,72px);align-items:start}.post .two h3:first-child{margin-top:0}.post figure{position:sticky;top:84px}}
+@media(max-width:999px){.post .two{display:flex;flex-direction:column}.post figure{order:-1;width:100%;max-width:640px;margin-bottom:28px}.post .two h3:first-child{margin-top:0}}
+/* side dots */
+.dots{display:none}
+@media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
+.dots a{position:relative;display:grid;place-items:center;width:28px;height:30px;text-decoration:none;--dot:var(--soft);--on:var(--link)}
+.dots a.dark{--dot:#fff;--on:#fff}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--dot);opacity:.5;transition:height .25s,opacity .25s,background .25s}
+.dots .dark i{box-shadow:0 0 0 1.5px #0a3a38;opacity:.75}
+.dots a:hover i{opacity:1}
+.dots a.on i{height:26px;opacity:1;background:var(--on)}
+.dots span{position:absolute;right:32px;top:50%;transform:translateY(-50%);padding:4px 10px;border-radius:4px;background:var(--deep);color:#fff;font-size:.875rem;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dots a:hover span{opacity:1}
+@media(prefers-reduced-motion:reduce){.dots i,.dots span{transition:none}}
+@media print{.dots{display:none}}
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="../">Abtin Saateh</a><a href="#top">In plain words</a><a href="#blood">Blood tests</a><a href="#reset">Reusable sensor</a><a href="#droplets">Droplets</a></div></nav>
+<header class="hero" id="top"><div class="wrap intro"><h1>In plain words</h1>
+<p>What our papers are about, and why they matter, without the jargon.</p></div></header>
+<main class="wrap">
+<section id="blood" class="post"><h2>When too much looks like too little</h2><p class="from">The story behind our 2026 paper in the Journal of the American Chemical Society</p>
+<div class="two"><div><h3>The problem</h3><p>Many blood tests work like making a sandwich. Two antibodies are the slices of bread, and the protein we want to measure is the filling. The more sandwiches we count, the more protein there is.</p><p>This breaks down when there is far too much filling. Every slice grabs its own piece, and hardly any two slices meet. Few sandwiches form, so a very high level can look like a low one. Scientists call this the hook effect.</p><h3>What we did</h3><p>We stopped looking only at the final count and watched the sandwiches form, one by one. Each finished sandwich carries a tiny gold particle that we can see on a thin gold film full of nanoscale holes.</p><p>The pace gives the answer away. A sample with too much protein fills up in a different rhythm from a sample with very little, even when the final counts look the same.</p><h3>Why it matters</h3><p>Some proteins in our blood are extremely rare, and others are everywhere. Reading them together helps show how the body responds to inflammation, but it often means diluting the sample and running separate tests. We measured four of them in one go, from less than a drop of serum, over concentrations that differ by a factor of about a billion.</p><p>This is still laboratory research and not yet a test you can get at a clinic.</p><p class="last"><a href="https://doi.org/10.1021/jacs.5c17838" target="_blank" rel="noopener">Read the paper</a> or <a href="https://www.linkedin.com/posts/abtin-saateh_jacs-share-7422237509268451328-d6hG/" target="_blank" rel="noopener">see the LinkedIn post</a>.</p></div>
+<figure><svg viewBox="0 0 600 270" role="img" aria-label="Three panels. With a little protein few sandwiches form, with more protein many form, and with far too much protein few form again."><rect x="14" y="190" width="180" height="9" rx="2" fill="#d9a035"/><path d="M38 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M82 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="156" r="7.5" fill="#c8324f"/><path d="M82 139v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="117" r="12" fill="#d9a035"/><path d="M126 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M170 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M126 66v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="126" cy="44" r="12" fill="#d9a035"/><path d="M172 86v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="172" cy="64" r="12" fill="#d9a035"/><text x="104" y="228" text-anchor="middle" style="font-weight:700">A little protein</text><text x="104" y="250" text-anchor="middle">few sandwiches</text><rect x="210" y="190" width="180" height="9" rx="2" fill="#d9a035"/><path d="M234 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="234" cy="156" r="7.5" fill="#c8324f"/><path d="M234 139v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="234" cy="117" r="12" fill="#d9a035"/><path d="M278 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="278" cy="156" r="7.5" fill="#c8324f"/><path d="M278 139v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="278" cy="117" r="12" fill="#d9a035"/><path d="M322 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="322" cy="156" r="7.5" fill="#c8324f"/><path d="M322 139v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="322" cy="117" r="12" fill="#d9a035"/><path d="M366 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="366" cy="156" r="7.5" fill="#c8324f"/><path d="M366 139v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="366" cy="117" r="12" fill="#d9a035"/><text x="300" y="228" text-anchor="middle" style="font-weight:700">More protein</text><text x="300" y="250" text-anchor="middle">many sandwiches</text><rect x="406" y="190" width="180" height="9" rx="2" fill="#d9a035"/><path d="M430 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="430" cy="156" r="7.5" fill="#c8324f"/><path d="M474 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="474" cy="156" r="7.5" fill="#c8324f"/><path d="M518 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="518" cy="156" r="7.5" fill="#c8324f"/><path d="M518 139v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="518" cy="117" r="12" fill="#d9a035"/><path d="M562 190v-16m0 0l-9-11m9 11l9-11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="562" cy="156" r="7.5" fill="#c8324f"/><path d="M432 74v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="432" cy="52" r="12" fill="#d9a035"/><circle cx="432" cy="90" r="7.5" fill="#c8324f"/><path d="M478 48v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="478" cy="26" r="12" fill="#d9a035"/><circle cx="478" cy="64" r="7.5" fill="#c8324f"/><path d="M566 70v-12m0 12l-9 11m9-11l9 11" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><circle cx="566" cy="48" r="12" fill="#d9a035"/><circle cx="566" cy="86" r="7.5" fill="#c8324f"/><circle cx="454" cy="118" r="7.5" fill="#c8324f"/><circle cx="518" cy="40" r="7.5" fill="#c8324f"/><circle cx="544" cy="128" r="7.5" fill="#c8324f"/><circle cx="498" cy="122" r="7.5" fill="#c8324f"/><circle cx="416" cy="46" r="7.5" fill="#c8324f"/><text x="496" y="228" text-anchor="middle" style="font-weight:700">Far too much</text><text x="496" y="250" text-anchor="middle">few sandwiches again</text></svg><figcaption>Each gold dot fixed to the surface is a finished sandwich. The first and last panels give the same count for opposite reasons.</figcaption></figure></div></section>
+<section id="reset" class="post"><h2>A sensor that can start over</h2><p class="from">The story behind our 2024 paper in Angewandte Chemie</p>
+<div class="two"><div><h3>The problem</h3><p>A blood test is a photograph. It shows one moment, while the body keeps changing. To see the film, a sensor has to measure again and again.</p><p>That is harder than it sounds. To catch rare molecules, a sensor has to hold them tightly. Once every spot is taken, it is like a full car park, and nothing new can get in.</p><h3>What we did</h3><p>We looked for a rinse that makes the molecules let go without harming the sensor. The right recipe clears the surface in less than a minute, and the sensor is ready for the next sample.</p><p>We tested it with short strands of DNA, also in human serum. The sensor ran up to 100 cycles in a day and kept working for up to nine days. With the help of gold nanoparticles it could detect extremely small amounts, comparable to a few grains of salt dissolved in an Olympic swimming pool.</p><h3>Why it matters</h3><p>People with diabetes already know how useful it is to follow glucose through the day instead of checking it now and then. We would like to do the same for many other molecules, so that a change is noticed when it starts. A sensor that can reset itself reliably is one step in that direction.</p><p class="last"><a href="https://doi.org/10.1002/anie.202410076" target="_blank" rel="noopener">Read the paper</a>.</p></div>
+<figure><svg viewBox="0 0 600 270" role="img" aria-label="Three panels. Molecules bind to the sensor, a rinse releases them, and the sensor is ready again in under one minute."><rect x="14" y="190" width="180" height="9" rx="2" fill="#d9a035"/><path d="M32 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M40 186q7 -9.0 0 -18.0t0 -18.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M68 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M76 186q7 -9.0 0 -18.0t0 -18.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M104 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M112 186q7 -9.0 0 -18.0t0 -18.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M140 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M176 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M184 186q7 -9.0 0 -18.0t0 -18.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M74 92q7 -7.5 0 -15.0t0 -15.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M150 108q7 -7.5 0 -15.0t0 -15.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><text x="104" y="228" text-anchor="middle" style="font-weight:700">Catch</text><text x="104" y="250" text-anchor="middle">molecules bind</text><rect x="210" y="190" width="180" height="9" rx="2" fill="#d9a035"/><path d="M228 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M264 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M300 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M336 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M372 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M250 122q7 -7.5 0 -15.0t0 -15.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M288 92q7 -7.5 0 -15.0t0 -15.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M322 118q7 -7.5 0 -15.0t0 -15.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M360 86q7 -7.5 0 -15.0t0 -15.0" fill="none" stroke="#c8324f" stroke-width="4" stroke-linecap="round"/><path d="M224 44h132m-12-9l12 9l-12 9" fill="none" stroke="#2f8f86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="300" y="228" text-anchor="middle" style="font-weight:700">Rinse</text><text x="300" y="250" text-anchor="middle">they let go</text><rect x="406" y="190" width="180" height="9" rx="2" fill="#d9a035"/><path d="M424 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M460 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M496 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M532 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><path d="M568 190q7 -10.0 0 -20.0t0 -20.0" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/><text x="496" y="228" text-anchor="middle" style="font-weight:700">Ready again</text><text x="496" y="250" text-anchor="middle">under one minute</text></svg><figcaption>The same sensor surface is used again and again.</figcaption></figure></div></section>
+<section id="droplets" class="post"><h2>Feeling droplets instead of filming them</h2><p class="from">The story behind our 2019 paper in Lab on a Chip</p>
+<div class="two"><div><h3>The problem</h3><p>A tiny droplet can be a test tube. Thousands of them can flow through a channel about as thin as a hair, each with its own small experiment inside. For a fair comparison, they all need to be the same size.</p><p>The usual way to check is to film them through a microscope and analyse the video afterwards. By then, it is too late to adjust anything.</p><h3>What we did</h3><p>We placed small electrodes under the channel. Each droplet that passes changes the electrical signal for a moment, a bit like a person walking through a turnstile. The shape and timing of that change tell us how long the droplet is and how fast it moves, while it is still flowing.</p><p>We built this into software called iDM and shared it, so other labs can use it too.</p><h3>Why it matters</h3><p>With live feedback, you know when to begin. We used iDM to wait until the droplets were uniform enough, and only then turned them into solid particles. Particles of equal size are useful in areas such as drug delivery, where size affects how they behave.</p><p class="last"><a href="https://doi.org/10.1039/c9lc00641a" target="_blank" rel="noopener">Read the paper</a> or <a href="../idm/">explore the iDM project</a>.</p></div>
+<figure><svg viewBox="0 0 600 276" role="img" aria-label="Droplets flow through a channel over three electrodes. Each one leaves a wave in the electrical signal."><rect x="0" y="52" width="600" height="56" fill="#2f8f86" opacity=".28"/><rect x="32" y="58" width="76" height="44" rx="22" fill="#2f8f86"/><rect x="192" y="58" width="76" height="44" rx="22" fill="#2f8f86"/><rect x="482" y="58" width="76" height="44" rx="22" fill="#2f8f86"/><rect x="352" y="58" width="76" height="44" rx="22" fill="#2f8f86"/><rect x="282" y="108" width="16" height="12" fill="#d9a035"/><rect x="312" y="108" width="16" height="12" fill="#d9a035"/><rect x="342" y="108" width="16" height="12" fill="#d9a035"/><text x="320" y="142" text-anchor="middle" style="font-weight:700">electrodes</text><text x="16" y="36" style="font-weight:700">droplets flowing in oil</text><path d="M200 31h54m-10-8l10 8l-10 8" fill="none" stroke="#2f8f86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 206H60c12 0 14 -34 26 -34s14 68 28 68s14 -34 26 -34H190c12 0 14 -34 26 -34s14 68 28 68s14 -34 26 -34H320c12 0 14 -34 26 -34s14 68 28 68s14 -34 26 -34H450c12 0 14 -34 26 -34s14 68 28 68s14 -34 26 -34H586" fill="none" stroke="#c8324f" stroke-width="3.5" stroke-linejoin="round"/><text x="16" y="262" >electrical signal, one wave per droplet</text></svg><figcaption>Each droplet leaves its own wave in the signal.</figcaption></figure></div></section>
+</main>
+<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026</div></footer>
+<script>
+// Marks the section being read in the fixed menu.
+(()=>{const links=[...document.querySelectorAll('.bar a[href^="#"]')],secs=links.map(a=>document.querySelector(a.hash));let cur;
+function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.35)n=i});
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;if(scrollY<80)n=0;if(n===cur)return;cur=n;
+links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const b=links[n].parentElement;b.scrollTo({left:links[n].offsetLeft-b.clientWidth/2+links[n].offsetWidth/2})}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
+</script>
+<script id="dots-js">
+(()=>{const src=[...document.querySelectorAll('.bar a[href^="#"]')],hero=document.querySelector('.hero'),box=document.createElement('div');
+box.className='dots';box.setAttribute('aria-hidden','true'); // the top menu offers the same links to keyboards and screen readers
+const dots=src.map(l=>{const a=document.createElement('a'),s=document.createElement('span');a.href=l.getAttribute('href');a.tabIndex=-1;s.textContent=l.textContent;a.append(document.createElement('i'),s);box.append(a);return a});
+document.body.append(box);
+const sync=()=>{const edge=hero.getBoundingClientRect().bottom;dots.forEach((d,i)=>{const b=d.getBoundingClientRect();d.classList.toggle('dark',b.top+b.height/2<edge);d.classList.toggle('on',src[i].hasAttribute('aria-current'))})};
+new MutationObserver(sync).observe(document.querySelector('.bar'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()})();
+</script>
+</body>
+</html>
