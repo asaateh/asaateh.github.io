@@ -111,6 +111,22 @@ main>section{padding-top:clamp(104px,15vh,160px)}main>section:first-child{paddin
 html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 @media(max-width:720px){main>section{padding-top:92px}main>section:first-child{padding-top:60px}}
 @media print{main>section{opacity:1!important}}
+/* photo gallery */
+.gal{margin-top:34px}.gal[hidden]{display:none}
+.strip{min-height:clamp(230px,38vh,380px);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:4px;overscroll-behavior-x:contain}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;padding:0;border:0;background:var(--tint);border-radius:4px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;height:clamp(230px,38vh,380px)}
+.strip img{display:block;height:100%;width:auto;max-width:none;transition:transform .5s cubic-bezier(.2,.8,.3,1)}.strip button:hover img{transform:scale(1.03)}
+.strip button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.galbar{display:flex;align-items:center;gap:10px;margin-top:14px}.text .galbar p{margin:0 auto 0 0;font-size:.9375rem;color:var(--soft)}
+.arr{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}.arr:hover:not(:disabled){border-color:var(--gold)}.arr:disabled{opacity:.35;cursor:default}.arr[hidden]{display:none}
+.arr svg{width:18px;height:18px}.arr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(4,20,19,.95);color:#fff}
+.big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:gal-in .25s ease}.big::backdrop{background:none}@keyframes gal-in{from{opacity:0}}
+.big .pic{min-height:0;display:grid;place-items:center;padding:24px 76px 8px}.big .pic img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:3px}
+.big .cap{display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;padding:12px 20px 22px;font-size:.9375rem}.big .cap a{color:#fff}
+.big .arr{position:absolute;color:#fff;border-color:#ffffff66;background:#0a3a38cc}.big .prev{left:16px;top:50%;margin-top:-21px}.big .next{right:16px;top:50%;margin-top:-21px}.big .shut{right:16px;top:16px}
+@media(max-width:720px){.big .pic{padding:70px 12px 8px}.big .prev{top:auto;bottom:14px;margin:0}.big .next{top:auto;bottom:14px;margin:0}.big .cap{padding:12px 70px 24px}}
+@media(prefers-reduced-motion:reduce){.strip img{transition:none}.big[open]{animation:none}}
 /* page transitions */
 @view-transition{navigation:auto}
 .menu{view-transition-name:menu}
@@ -193,9 +209,31 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 <p>When I am not working, I am probably hiking, often with a camera. Lausanne is a good place for that, with the Alps and the Jura both close by.</p>
 <p>Photography feels like a natural match for my research, because both are about light. In the lab I use it to detect molecules. In the mountains I just try to be there when it is good.</p>
 <p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
+<div class="gal"><div class="strip"></div>
+<div class="galbar"><p>Recent photos from my <a href="https://www.flickr.com/photos/26871741@N02/" target="_blank" rel="noopener">Flickr</a></p><button type="button" class="arr back" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr more" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<dialog class="big" aria-label="Photo"><div class="pic"><img alt=""></div><div class="cap"><span></span><a target="_blank" rel="noopener">View on Flickr</a></div>
+<button type="button" class="arr prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="arr shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 </section>
 </main>
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
+<script id="gal-js">
+// Shows the newest public Flickr photos (up to 20). The feed loads only when the section comes near.
+(()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),pic=big.querySelector('img'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0;
+const size=(u,c)=>u.replace(/_m\.(jpg|png|gif)$/,'_'+c+'.$1');
+// Camera file names such as DSC01784 are not shown as titles.
+const title=t=>/^(DSC|DSCF|DSCN|IMG|PXL|MVI|_|P\d)[\w-]*$/i.test(t=(t||'').trim())?'':t;
+function arrows(){const m=strip.scrollWidth-strip.clientWidth;back.hidden=more.hidden=m<8;back.disabled=strip.scrollLeft<4;more.disabled=strip.scrollLeft>m-4}
+function show(i){at=(i+list.length)%list.length;const p=list[at];pic.src=size(p.src,'b');pic.alt=p.title||'Photo by Abtin Saateh';name.textContent=p.title;name.hidden=!p.title;link.href=p.link;prev.hidden=next.hidden=list.length<2}
+window.flickrPhotos=d=>{list=(d.items||[]).map(i=>({src:i.media.m,link:i.link,title:title(i.title)})).filter(p=>/^https:\/\/live\.staticflickr\.com\//.test(p.src)&&/^https:\/\/www\.flickr\.com\//.test(p.link));
+if(!list.length){gal.hidden=true;return}list.forEach((p,i)=>{const b=document.createElement('button'),m=document.createElement('img');b.type='button';b.setAttribute('aria-label','Enlarge '+(p.title||'photo '+(i+1)));m.src=size(p.src,'z');m.alt=p.title||'Photo by Abtin Saateh';m.onload=arrows;m.onerror=()=>{b.remove();arrows()};b.append(m);b.onclick=()=>{show(i);big.showModal()};strip.append(b)});arrows()};
+const move=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+back.onclick=()=>move(-1);more.onclick=()=>move(1);strip.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);
+prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);big.querySelector('.shut').onclick=()=>big.close();
+big.addEventListener('click',e=>{if(e.target.classList.contains('pic'))big.close()});
+big.addEventListener('keydown',e=>{if(list.length>1&&e.key==='ArrowLeft')show(at-1);if(list.length>1&&e.key==='ArrowRight')show(at+1)});
+let x0=null;big.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});big.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(list.length>1&&Math.abs(d)>50)show(at+(d<0?1:-1))});
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const f=document.createElement('script');f.src='https://www.flickr.com/services/feeds/photos_public.gne?id=26871741@N02&format=json&jsoncallback=flickrPhotos';f.onerror=()=>{gal.hidden=true};document.head.append(f)},{rootMargin:'900px'}).observe(document.getElementById('outside'))})();
+</script>
 <script id="focus-js">
 // Sections away from the reading position fade softly. Nothing moves by itself.
 (()=>{const secs=[...document.querySelectorAll('main>section')];let box=[],h=1,max=1,busy=false;
