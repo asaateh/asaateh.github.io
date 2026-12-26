@@ -83,6 +83,15 @@ body,.key{font-size:1rem}
 .bio h1,.hero h1{font-size:clamp(2.6rem,5.6vw,5rem)}
 canvas{height:clamp(240px,28vw,560px)}
 .text p{max-width:none}
+/* two-row menu */
+html{scroll-padding-top:68px}
+.pages{display:flex;gap:clamp(20px,2vw,36px);font-size:1rem;overflow-x:auto;scrollbar-width:none}
+.pages a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:13px 0 11px}
+.pages a:hover{color:#fff;text-decoration:underline}.pages a[aria-current]{color:#fff;font-weight:700}
+.pages a:focus-visible{outline-offset:-4px}
+.subnav{background:#124c49;border-top:1px solid #2b5a57}
+.subnav .bar{font-size:.875rem}.subnav .bar a{padding:9px 0 7px}
+.post figure{top:120px}
 /* side dots */
 .dots{display:none}
 @media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
@@ -99,7 +108,8 @@ canvas{height:clamp(240px,28vw,560px)}
 </style>
 </head>
 <body>
-<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="../">Abtin Saateh</a><a href="#top">News</a><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2019">2019</a></div></nav>
+<div class="menu"><nav class="wrap pages" aria-label="Pages"><a href="../">Home</a><a href="#top" aria-current="page">News</a><a href="../explained/" target="_blank" rel="noopener">Science in plain words</a></nav>
+<div class="subnav"><nav class="wrap bar" aria-label="On this page"><a href="#top">Top</a><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2019">2019</a></nav></div></div>
 <header class="hero" id="top"><div class="wrap intro"><h1>News</h1></div></header>
 <main class="wrap">
 <section id="y2026"><h2>2026</h2>

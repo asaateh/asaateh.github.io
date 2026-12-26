@@ -91,6 +91,15 @@ canvas{height:clamp(240px,28vw,560px)}
 .post .last{margin-top:26px}
 @media(min-width:1000px){.post .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(40px,4vw,72px);align-items:start}.post .two h3:first-child{margin-top:0}.post figure{position:sticky;top:84px}}
 @media(max-width:999px){.post .two{display:flex;flex-direction:column}.post figure{order:-1;width:100%;max-width:640px;margin-bottom:28px}.post .two h3:first-child{margin-top:0}}
+/* two-row menu */
+html{scroll-padding-top:68px}
+.pages{display:flex;gap:clamp(20px,2vw,36px);font-size:1rem;overflow-x:auto;scrollbar-width:none}
+.pages a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:13px 0 11px}
+.pages a:hover{color:#fff;text-decoration:underline}.pages a[aria-current]{color:#fff;font-weight:700}
+.pages a:focus-visible{outline-offset:-4px}
+.subnav{background:#124c49;border-top:1px solid #2b5a57}
+.subnav .bar{font-size:.875rem}.subnav .bar a{padding:9px 0 7px}
+.post figure{top:120px}
 /* side dots */
 .dots{display:none}
 @media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
@@ -107,7 +116,8 @@ canvas{height:clamp(240px,28vw,560px)}
 </style>
 </head>
 <body>
-<nav class="menu" aria-label="Main"><div class="wrap bar"><a href="../">Abtin Saateh</a><a href="#top">Science in plain words</a><a href="#blood">Blood tests</a><a href="#reset">Reusable sensor</a><a href="#droplets">Droplets</a></div></nav>
+<div class="menu"><nav class="wrap pages" aria-label="Pages"><a href="../">Home</a><a href="../news/" target="_blank" rel="noopener">News</a><a href="#top" aria-current="page">Science in plain words</a></nav>
+<div class="subnav"><nav class="wrap bar" aria-label="On this page"><a href="#top">Top</a><a href="#blood">Blood tests</a><a href="#reset">Reusable sensor</a><a href="#droplets">Droplets</a></nav></div></div>
 <header class="hero" id="top"><div class="wrap intro"><h1>Science in plain words</h1>
 <p>What our papers are about, and why they matter, without the jargon.</p></div></header>
 <main class="wrap">
