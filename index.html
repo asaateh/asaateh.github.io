@@ -213,21 +213,23 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 <p>Photography feels like a natural match for my research, because both are about light. In the lab I use it to detect molecules. In the mountains I just try to be there when it is good.</p>
 <p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
 <div class="gal"><div class="strip"></div>
-<div class="galbar"><p>Recent photos from my <a href="https://www.flickr.com/photos/26871741@N02/" target="_blank" rel="noopener">Flickr</a></p><button type="button" class="arr back" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr more" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="galbar"><p>Photos from my <a href="https://www.flickr.com/photos/26871741@N02/albums/72177720337751994" target="_blank" rel="noopener">Flickr</a></p><button type="button" class="arr back" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr more" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <dialog class="big" aria-label="Photo"><div class="pic"><img alt=""></div><div class="cap"><span></span><a target="_blank" rel="noopener">View on Flickr</a></div>
 <button type="button" class="arr prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="arr shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 </section>
 </main>
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
 <script id="gal-js">
-// Shows the newest public Flickr photos (up to 20). The feed loads when the section comes near, or shortly after the page is ready.
+// Shows the Flickr album "Outside the lab" (up to 20 photos). The feed loads when the section comes near, or shortly after the page is ready.
 (()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),pic=big.querySelector('img'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0;
+// Order of the album on Flickr, which the feed does not keep. Photos added later come first.
+const order='55728177397 55729692640 55729433943 55729148471 55728307867 55729492329 55729693185 55729561285 55729279586 55729279351 55728308642 55727174951'.split(' '),rank=p=>order.indexOf(p.link.split('/')[5]);
 const size=(u,c)=>u.replace(/_m\.(jpg|png|gif)$/,'_'+c+'.$1');
 // Camera file names such as DSC01784 are not shown as titles.
 const title=t=>/^(DSC|DSCF|DSCN|IMG|PXL|MVI|_|P\d)[\w-]*$/i.test(t=(t||'').trim())?'':t;
 function arrows(){const m=strip.scrollWidth-strip.clientWidth;back.hidden=more.hidden=m<8;back.disabled=strip.scrollLeft<4;more.disabled=strip.scrollLeft>m-4}
 function show(i){at=(i+list.length)%list.length;const p=list[at];pic.src=size(p.src,'b');pic.alt=p.title||'Photo from the Flickr page of Abtin Saateh';name.textContent=p.title;name.hidden=!p.title;link.href=p.link;prev.hidden=next.hidden=list.length<2}
-window.flickrPhotos=d=>{list=(d.items||[]).map(i=>({src:i.media.m,link:i.link,title:title(i.title)})).filter(p=>/^https:\/\/live\.staticflickr\.com\//.test(p.src)&&/^https:\/\/www\.flickr\.com\//.test(p.link));
+window.flickrPhotos=d=>{list=(d.items||[]).map(i=>({src:i.media.m,link:i.link,title:title(i.title)})).filter(p=>/^https:\/\/live\.staticflickr\.com\//.test(p.src)&&/^https:\/\/www\.flickr\.com\//.test(p.link)).sort((a,b)=>rank(a)-rank(b));
 if(!list.length){gal.hidden=true;return}list.forEach((p,i)=>{const b=document.createElement('button'),m=document.createElement('img');b.type='button';b.setAttribute('aria-label','Enlarge '+(p.title||'photo '+(i+1)));m.src=size(p.src,'z');m.alt=p.title||'Photo from the Flickr page of Abtin Saateh';m.onload=arrows;m.onerror=()=>{b.remove();arrows()};b.append(m);b.onclick=()=>{show(i);big.showModal()};strip.append(b)});arrows()};
 const move=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 back.onclick=()=>move(-1);more.onclick=()=>move(1);strip.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);
@@ -235,7 +237,7 @@ prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);big.querySelector('.shut
 big.addEventListener('click',e=>{if(e.target.classList.contains('pic'))big.close()});
 big.addEventListener('keydown',e=>{if(list.length>1&&e.key==='ArrowLeft')show(at-1);if(list.length>1&&e.key==='ArrowRight')show(at+1)});
 let x0=null;big.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});big.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(list.length>1&&Math.abs(d)>50)show(at+(d<0?1:-1))});
-let asked=false;const load=()=>{if(asked)return;asked=true;const f=document.createElement('script');f.src='https://www.flickr.com/services/feeds/photos_public.gne?id=26871741@N02&format=json&jsoncallback=flickrPhotos';f.onerror=()=>{gal.hidden=true};document.head.append(f)};
+let asked=false;const load=()=>{if(asked)return;asked=true;const f=document.createElement('script');f.src='https://www.flickr.com/services/feeds/photoset.gne?set=72177720337751994&nsid=26871741@N02&format=json&jsoncallback=flickrPhotos';f.onerror=()=>{gal.hidden=true};document.head.append(f)};
 new IntersectionObserver(e=>{if(e[0].isIntersecting)load()},{rootMargin:'900px'}).observe(document.getElementById('outside'));setTimeout(load,2500)})();
 </script>
 <script id="focus-js">
