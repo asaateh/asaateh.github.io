@@ -111,6 +111,7 @@ canvas{height:clamp(240px,28vw,560px)}
 .solo main>section{min-height:calc(100vh - 54px);min-height:calc(100svh - 54px);display:grid;align-content:center;grid-template-columns:minmax(0,1fr);padding-top:44px;padding-bottom:44px;transition:opacity .5s ease}
 .solo main>section.away{opacity:0;pointer-events:none;transition-duration:.28s}
 .solo footer{margin-top:0}
+@media(prefers-reduced-motion:reduce){.solo main>section,.solo main>section.away{transition:none}}
 @media print{.solo main>section{opacity:1!important;min-height:0;display:block}}
 /* page transitions */
 @view-transition{navigation:auto}
@@ -199,7 +200,7 @@ canvas{height:clamp(240px,28vw,560px)}
 <footer><div class="wrap">Abtin Saateh, 2026</div></footer>
 <script id="solo-js">
 // Shows only the section in the middle of the screen; the others fade out.
-(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const secs=[...document.querySelectorAll('main>section')];let cur;
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,secs=[...document.querySelectorAll('main>section')];let cur;
 document.documentElement.classList.add('solo');
 function upd(){const mid=54+(innerHeight-54)/2;let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=mid)n=i});if(n===cur)return;cur=n;secs.forEach((s,i)=>s.classList.toggle('away',i!==n))}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
@@ -207,7 +208,7 @@ document.addEventListener('focusin',e=>{const s=e.target.closest('main>section')
 // After scrolling stops between two sections, glide on to the next one in the same direction.
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){let last=scrollY,dir=1,t,gliding=false;const hero=document.querySelector('.hero');
 const rest=()=>{gliding=false;if(innerWidth<1000||innerHeight<600||document.querySelector('.cats .open'))return;const y=scrollY,r=[hero,...secs].map((e,i)=>{const b=e.getBoundingClientRect(),st=i?Math.round(b.top+y-54):0;return[st,Math.max(st,Math.round(b.bottom+y-innerHeight))]});
-if(y>=r[r.length-1][0])return;for(let i=0;i<r.length-1;i++){if(y>r[i][1]+2&&y<r[i+1][0]-2){const g=r[i+1][0]-r[i][1],d=y-r[i][1];const down=dir>0?d>Math.min(24,g/2):g-d<24;gliding=true;scrollTo({top:down?r[i+1][0]:r[i][1],behavior:'smooth'});return}}};
+if(y>=r[r.length-1][0])return;for(let i=0;i<r.length-1;i++){if(y>r[i][1]+2&&y<r[i+1][0]-2){const g=r[i+1][0]-r[i][1],d=y-r[i][1];const down=dir>0?d>Math.min(24,g/2):g-d<24;gliding=true;scrollTo({top:down?r[i+1][0]:r[i][1],behavior:calm?'instant':'smooth'});return}}};
 addEventListener('scroll',()=>{if(!gliding&&scrollY!==last)dir=scrollY>last?1:-1;last=scrollY;clearTimeout(t);t=setTimeout(rest,130)},{passive:true});
 ['wheel','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{gliding=false},{passive:true}))}
 upd();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'})}})();
