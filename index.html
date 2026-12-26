@@ -223,9 +223,9 @@ const size=(u,c)=>u.replace(/_m\.(jpg|png|gif)$/,'_'+c+'.$1');
 // Camera file names such as DSC01784 are not shown as titles.
 const title=t=>/^(DSC|DSCF|DSCN|IMG|PXL|MVI|_|P\d)[\w-]*$/i.test(t=(t||'').trim())?'':t;
 function arrows(){const m=strip.scrollWidth-strip.clientWidth;back.hidden=more.hidden=m<8;back.disabled=strip.scrollLeft<4;more.disabled=strip.scrollLeft>m-4}
-function show(i){at=(i+list.length)%list.length;const p=list[at];pic.src=size(p.src,'b');pic.alt=p.title||'Photo by Abtin Saateh';name.textContent=p.title;name.hidden=!p.title;link.href=p.link;prev.hidden=next.hidden=list.length<2}
+function show(i){at=(i+list.length)%list.length;const p=list[at];pic.src=size(p.src,'b');pic.alt=p.title||'Photo from the Flickr page of Abtin Saateh';name.textContent=p.title;name.hidden=!p.title;link.href=p.link;prev.hidden=next.hidden=list.length<2}
 window.flickrPhotos=d=>{list=(d.items||[]).map(i=>({src:i.media.m,link:i.link,title:title(i.title)})).filter(p=>/^https:\/\/live\.staticflickr\.com\//.test(p.src)&&/^https:\/\/www\.flickr\.com\//.test(p.link));
-if(!list.length){gal.hidden=true;return}list.forEach((p,i)=>{const b=document.createElement('button'),m=document.createElement('img');b.type='button';b.setAttribute('aria-label','Enlarge '+(p.title||'photo '+(i+1)));m.src=size(p.src,'z');m.alt=p.title||'Photo by Abtin Saateh';m.onload=arrows;m.onerror=()=>{b.remove();arrows()};b.append(m);b.onclick=()=>{show(i);big.showModal()};strip.append(b)});arrows()};
+if(!list.length){gal.hidden=true;return}list.forEach((p,i)=>{const b=document.createElement('button'),m=document.createElement('img');b.type='button';b.setAttribute('aria-label','Enlarge '+(p.title||'photo '+(i+1)));m.src=size(p.src,'z');m.alt=p.title||'Photo from the Flickr page of Abtin Saateh';m.onload=arrows;m.onerror=()=>{b.remove();arrows()};b.append(m);b.onclick=()=>{show(i);big.showModal()};strip.append(b)});arrows()};
 const move=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 back.onclick=()=>move(-1);more.onclick=()=>move(1);strip.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);
 prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);big.querySelector('.shut').onclick=()=>big.close();
