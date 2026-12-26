@@ -106,15 +106,29 @@ main p,main li,figcaption{max-width:none}main p,main li{font-size:1rem}section h
 .yt b{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--gold);transition:transform .15s}
 .yt b::after{content:"";position:absolute;left:30px;top:23px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #0a2a29}
 a.yt:hover b{transform:scale(1.08)}
-/* two-row menu */
+/* drop-down menu */
+.menu{border-bottom-color:transparent}
+.cats{display:flex;gap:clamp(22px,2.6vw,48px)}
+.cats>li>a{display:block;color:#dce8e6;text-decoration:none;white-space:nowrap;padding:14px 0 11px;border-bottom:3px solid transparent}
+.cats>li>a:hover,.cats>li.open>a{color:#fff}.cats>li>a[aria-current]{color:#fff;border-color:var(--gold)}
+.sheet{position:absolute;left:0;right:0;top:100%;height:0;background:var(--deep);transition:height .38s cubic-bezier(.3,.8,.3,1);box-shadow:0 1px 0 #2b5a57}
+.panel{position:absolute;z-index:2;left:0;right:0;top:100%;visibility:hidden;opacity:0;padding-top:26px;padding-bottom:38px;max-height:calc(100vh - 56px);overflow-y:auto;transition:opacity .16s,visibility 0s .16s}
+.open>.panel{visibility:visible;opacity:1;transition:opacity .25s .06s}
+.tiles{display:flex;gap:clamp(12px,1.6vw,30px);font-size:inherit;overflow:visible}
+.tiles a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;padding:12px 0 10px;border:0;border-radius:4px;color:#dce8e6;text-decoration:none;white-space:normal;font-size:.9375rem;font-weight:600;line-height:1.35;transform:translateY(-10px);opacity:0;transition:transform .2s,opacity .2s,color .15s}
+.open .tiles a{transform:none;opacity:1;transition:transform .42s cubic-bezier(.2,.8,.3,1) calc(.05s + var(--i)*.028s),opacity .3s calc(.05s + var(--i)*.028s),color .15s}
+.tiles a:hover,.tiles a[aria-current]{color:#fff}.tiles a:hover .lab{text-decoration:underline;text-underline-offset:.25em}
+.tiles svg,.tiles img{width:60px;height:60px;display:block;transition:transform .25s}.tiles svg{margin-left:-5px}.tiles img{border-radius:50%;object-fit:cover}
+.tiles a:hover svg,.tiles a:hover img,.tiles a:hover .yr{transform:scale(1.07)}
+.tiles .yr{height:60px;display:flex;align-items:center;font-size:clamp(1.5rem,2vw,2.1rem);font-weight:700;letter-spacing:-.03em;color:#fff;transform-origin:0 50%;transition:transform .25s}
+.tiles .note{font-weight:400;color:#c4d8d5}
+.few a{flex:0 1 215px}
+.veil{position:fixed;inset:0;z-index:4;background:rgba(4,24,23,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.show{opacity:1}
+@media(max-width:820px){.panel{padding-top:10px;padding-bottom:22px}.tiles{flex-direction:column;gap:0}.tiles a,.few a{flex:none;flex-direction:row;align-items:center;gap:18px;padding:9px 0;font-size:1.0625rem}.tiles svg,.tiles img{width:38px;height:38px;flex:none}.tiles .yr{height:38px;width:64px;font-size:1.35rem;flex:none}}
+@media(prefers-reduced-motion:reduce){.sheet,.panel,.tiles a,.tiles svg,.tiles img,.tiles .yr,.veil{transition:none!important}}
+.subnav{background:#124c49;border-top:1px solid #2b5a57}.subnav .bar{font-size:.875rem}.subnav .bar a{padding:9px 0 7px}
 html{scroll-padding-top:68px}
-.pages{display:flex;gap:clamp(20px,2vw,36px);font-size:1rem;overflow-x:auto;scrollbar-width:none}
-.pages a{color:#dce8e6;text-decoration:none;white-space:nowrap;padding:13px 0 11px}
-.pages a:hover{color:#fff;text-decoration:underline}.pages a[aria-current]{color:#fff;font-weight:700}
-.pages a:focus-visible{outline-offset:-4px}
-.subnav{background:#124c49;border-top:1px solid #2b5a57}
-.subnav .bar{font-size:.875rem}.subnav .bar a{padding:9px 0 7px}
-.post figure{top:120px}
 /* side dots */
 .dots{display:none}
 @media(min-width:1000px){.dots{display:block;position:fixed;z-index:4;right:clamp(8px,1.4vw,30px);top:50%;transform:translateY(-50%)}}
@@ -131,8 +145,16 @@ html{scroll-padding-top:68px}
 </style>
 </head>
 <body>
-<div class="menu"><nav class="wrap pages" aria-label="Pages"><a href="../">Home</a><a href="../news/" target="_blank" rel="noopener">News</a><a href="../explained/" target="_blank" rel="noopener">Science in plain words</a></nav>
+<div class="menu"><nav class="wrap" aria-label="Main"><ul class="cats">
+<li><a href="../" aria-expanded="false">About</a>
+<div class="panel wrap"><div class="tiles"><a href="../#top" data-l="Introduction" style="--i:0"><img src="../photo.jpg" alt="" width="64" height="64"><span class="lab">Introduction</span></a><a href="../#research" data-l="Research" style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="22" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="32" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="42" cy="36" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="17" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="27" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="37" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="47" cy="43" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="12" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="22" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="32" cy="50" rx="3" ry="2" stroke="#d9a035"/><ellipse cx="42" cy="50" rx="3" ry="2" stroke="#d9a035"/><circle cx="24" cy="20" r="6" fill="#d8405e" stroke="none"/><circle cx="43" cy="13" r="4" fill="#d8405e" stroke="none"/><path d="M24 28v3"/></svg><span class="lab">Research</span></a><a href="../#publications" data-l="Publications" style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10"/><path d="M25 28h16M25 36h16M25 44h9" stroke="#d9a035"/></svg><span class="lab">Publications</span></a><a href="../#teaching" data-l="Teaching" style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 10h12M29 10v15L15 49a5 5 0 0 0 4 7h26a5 5 0 0 0 4-7L35 25V10"/><path d="M21 41h22" stroke="#d9a035"/><circle cx="29" cy="48" r="2.6" fill="#d9a035" stroke="none"/><circle cx="37" cy="46" r="2" fill="#d9a035" stroke="none"/></svg><span class="lab">Teaching</span></a><a href="../#education" data-l="Education" style="--i:4"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14L6 26l26 12 26-12z"/><path d="M17 32v13c8 7 22 7 30 0V32"/><path d="M58 26v16" stroke="#d9a035"/><circle cx="58" cy="46" r="3" fill="#d9a035" stroke="none"/></svg><span class="lab">Education</span></a><a href="../#awards" data-l="Awards" style="--i:5"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8l7 17M42 8l-7 17"/><circle cx="32" cy="40" r="15"/><path d="M32 31l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3-5.7-3.1-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z" fill="#d9a035" stroke="none"/></svg><span class="lab">Awards</span></a><a href="../#outside" data-l="Outside the lab" style="--i:6"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 53l19-31 11 17 6-9 18 23z"/><path d="M18 32l6 5 5-6"/><circle cx="47" cy="16" r="6" fill="#d9a035" stroke="none"/></svg><span class="lab">Outside the lab</span></a></div></div></li>
+<li><a href="../news/" target="_blank" rel="noopener" aria-expanded="false">News</a>
+<div class="panel wrap"><div class="tiles"><a href="../news/#top" data-l="All news" style="--i:0" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h40v36a5 5 0 0 0 5 5H13a5 5 0 0 1-5-5z"/><path d="M48 26h9v24a5 5 0 0 1-9 0"/><path d="M16 24h24" stroke="#d9a035"/><path d="M16 33h10v12H16zM32 33h8M32 40h8M32 46h8"/></svg><span class="lab">All news</span></a><a href="../news/#y2026" data-l="2026" style="--i:1" target="_blank" rel="noopener"><span class="yr">2026</span><span class="lab note">JACS paper and public defense</span></a><a href="../news/#y2025" data-l="2025" style="--i:2" target="_blank" rel="noopener"><span class="yr">2025</span><span class="lab note">Private PhD defense</span></a><a href="../news/#y2024" data-l="2024" style="--i:3" target="_blank" rel="noopener"><span class="yr">2024</span><span class="lab note">Hot Paper in Angewandte</span></a><a href="../news/#y2023" data-l="2023" style="--i:4" target="_blank" rel="noopener"><span class="yr">2023</span><span class="lab note">A sensor for sepsis</span></a><a href="../news/#y2022" data-l="2022" style="--i:5" target="_blank" rel="noopener"><span class="yr">2022</span><span class="lab note">Three SensUs prizes</span></a><a href="../news/#y2021" data-l="2021" style="--i:6" target="_blank" rel="noopener"><span class="yr">2021</span><span class="lab note">Joining CONSENSE</span></a><a href="../news/#y2019" data-l="2019" style="--i:7" target="_blank" rel="noopener"><span class="yr">2019</span><span class="lab note">Lab on a Chip cover</span></a></div></div></li>
+<li><a href="../explained/" target="_blank" rel="noopener" aria-expanded="false">Science in plain words</a>
+<div class="panel wrap"><div class="tiles few"><a href="../explained/#top" data-l="All posts" style="--i:0" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h48v32H30L18 55V44H8z"/><path d="M18 23h28M18 32h18" stroke="#d9a035"/></svg><span class="lab">All posts</span></a><a href="../explained/#blood" data-l="When too much looks like too little" style="--i:1" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 54V43l-8-9M18 43l8-9M46 54V43l-8-9M46 43l8-9M18 14v7l-7 8M18 21l7 8"/><path d="M4 56h56" stroke="#d9a035"/><circle cx="18" cy="31" r="5" fill="#d8405e" stroke="none"/><circle cx="46" cy="31" r="5" fill="#d8405e" stroke="none"/><circle cx="18" cy="11" r="7" fill="#d9a035" stroke="none"/></svg><span class="lab">When too much looks like too little</span></a><a href="../explained/#reset" data-l="A sensor that can start over" style="--i:2" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20a22 22 0 1 0 4 14"/><path d="M52 8v13H39"/><path d="M27 42q5-5 0-10t0-10M37 42q5-5 0-10t0-10" stroke="#d8405e"/></svg><span class="lab">A sensor that can start over</span></a><a href="../explained/#droplets" data-l="Feeling droplets instead of filming them" style="--i:3" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h56M4 40h56"/><rect x="8" y="23" width="18" height="12" rx="6" fill="currentColor"/><rect x="38" y="23" width="18" height="12" rx="6" fill="currentColor"/><path d="M24 46h4M31 46h4M38 46h4" stroke="#d9a035" stroke-width="4"/><path d="M4 56h16c3 0 3-5 6-5s3 9 6 9 3-4 6-4h22" stroke="#d8405e"/></svg><span class="lab">Feeling droplets instead of filming them</span></a></div></div></li>
+</ul></nav><div class="sheet"></div>
 <div class="subnav"><nav class="wrap bar" aria-label="On this page"><a href="#top">Overview</a><a href="#video">Demo</a><a href="#start">Get started</a><a href="#use">How to use</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#paper">Paper</a></nav></div></div>
+<div class="veil"></div>
 <header class="hero" id="top"><div class="notice"><p class="wrap">This page replaces the original iDM website, impedimetric-droplet.weebly.com, which went offline when Weebly ended its service in T&uuml;rkiye.</p></div><div class="wrap intro"><div class="top">
 <div class="bio"><h1>iDM</h1>
 <p class="lead">Impedimetric Droplet Measurement</p>
@@ -205,10 +227,28 @@ document.querySelector('a.yt').addEventListener('click',e=>{if(e.ctrlKey||e.meta
 f.src='https://www.youtube-nocookie.com/embed/EdUxFVipfOI?autoplay=1&rel=0&playsinline=1';f.title='iDM demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 d.append(f);e.currentTarget.replaceWith(d);f.focus()});
 </script>
+<script id="menu-js">
+// Drop-down panels: hover with a mouse, tap on touch screens, Down arrow on a keyboard.
+(()=>{const menu=document.querySelector('.menu'),sheet=menu.querySelector('.sheet'),veil=document.querySelector('.veil'),items=[...menu.querySelectorAll('.cats>li')];let open=null,t,touch=false;
+const size=()=>{sheet.style.height=open?open.querySelector('.panel').offsetHeight+'px':'0'};
+function show(li){clearTimeout(t);if(li===open)return;open=li;items.forEach(x=>{x.classList.toggle('open',x===li);x.firstElementChild.setAttribute('aria-expanded',x===li)});size();veil.classList.toggle('show',!!li)}
+const later=(li,ms)=>{clearTimeout(t);t=setTimeout(()=>show(li),ms)};
+items.forEach(li=>{const a=li.firstElementChild;
+li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')later(li,open?60:110)});
+a.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'});
+a.addEventListener('click',e=>{if(touch){e.preventDefault();show(li===open?null:li);touch=false}else show(null)});
+a.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();show(li);li.querySelector('.tiles a').focus()}});
+li.querySelector('.panel').addEventListener('click',e=>{if(e.target.closest('a'))show(null)})});
+menu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later(null,220)});
+menu.addEventListener('focusout',e=>{if(open&&e.relatedTarget&&!open.contains(e.relatedTarget))show(null)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open){const a=open.firstElementChild;show(null);a.focus()}});
+document.addEventListener('pointerdown',e=>{if(open&&!menu.contains(e.target))show(null)});
+addEventListener('resize',size)})();
+</script>
 <script id="dots-js">
 (()=>{const src=[...document.querySelectorAll('.bar a[href^="#"]')],hero=document.querySelector('.hero'),box=document.createElement('div');
 box.className='dots';box.setAttribute('aria-hidden','true'); // the top menu offers the same links to keyboards and screen readers
-const dots=src.map(l=>{const a=document.createElement('a'),s=document.createElement('span');a.href=l.getAttribute('href');a.tabIndex=-1;s.textContent=l.textContent;a.append(document.createElement('i'),s);box.append(a);return a});
+const dots=src.map(l=>{const a=document.createElement('a'),s=document.createElement('span');a.href=l.getAttribute('href');a.tabIndex=-1;s.textContent=l.dataset.l||l.textContent;a.append(document.createElement('i'),s);box.append(a);return a});
 document.body.append(box);
 const sync=()=>{const edge=hero.getBoundingClientRect().bottom;dots.forEach((d,i)=>{const b=d.getBoundingClientRect();d.classList.toggle('dark',b.top+b.height/2<edge);d.classList.toggle('on',src[i].hasAttribute('aria-current'))})};
 new MutationObserver(sync).observe(document.querySelector('.bar'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
