@@ -135,6 +135,8 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 /* drawing in Outside the lab */
 .viz{margin:0 0 30px}.viz canvas{height:clamp(220px,22vw,340px);margin:0;border-radius:10px;background:#0a3a38}
 @media print{.viz{display:none}}
+/* closing note */
+.bye{padding:clamp(56px,8vh,88px) 0 28px}.bye .ask{color:#fff;font-size:clamp(1.4rem,2.3vw,1.9rem);line-height:1.25;font-weight:600;letter-spacing:-.015em;text-wrap:balance;margin-bottom:16px}.bye a{color:#fff;font-weight:600}.bye .sig{margin-top:clamp(48px,7vh,76px)}
 /* page transitions */
 @view-transition{navigation:auto}
 .menu{view-transition-name:menu}
@@ -181,7 +183,7 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 <p>I am a scientist based in Lausanne, Switzerland. I build small sensors that use light to find molecules we cannot see, such as proteins in a drop of blood or toxins in water.</p>
 <p>I am co-founder and CTO of <a href="https://neosens-dx.com/" target="_blank" rel="noopener">NEOSENS</a>, where we build portable sensors that check water quality on site.</p>
 <p>I also love teaching and sharing what we do. If you are not a scientist, <a href="explained/">Science in plain words</a> is a good place to start.</p>
-<p>I am very open to new connections and discussions, so please feel free to reach out on <a href="https://www.linkedin.com/in/abtin-saateh" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<p>Outside the lab, I am usually <a href="#outside">hiking with a camera</a>. I am very open to new connections and discussions, so please feel free to reach out on <a href="https://www.linkedin.com/in/abtin-saateh" target="_blank" rel="noopener">LinkedIn</a>.</p>
 <div class="profiles"><div><h2>Personal</h2><ul><li><a href="https://x.com/ASaateh" target="_blank" rel="noopener">X (Twitter)</a></li><li><a href="https://github.com/asaateh" target="_blank" rel="noopener">GitHub</a></li></ul></div><div><h2>Academic</h2><ul><li><a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-0768-237X" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Abtin-Saateh" target="_blank" rel="noopener">ResearchGate</a></li></ul></div><div><h2>Professional</h2><ul><li><a href="https://www.linkedin.com/in/abtin-saateh" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://neosens-dx.com/" target="_blank" rel="noopener">NEOSENS</a></li></ul></div></div>
 </div>
 <div class="portrait"><img src="photo.jpg" width="1000" height="1000" alt="Portrait of Abtin Saateh" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/49905981?s=460'"></div>
@@ -228,7 +230,7 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 <button type="button" class="arr prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="arr shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 </section>
 </main>
-<footer><div class="wrap">Abtin Saateh, 2026</div></footer>
+<footer class="bye"><div class="wrap"><p class="ask">If any of this made you curious, I would love to hear from you.</p><p><a href="https://www.linkedin.com/in/abtin-saateh" target="_blank" rel="noopener">Write to me on LinkedIn</a></p><p class="sig">Abtin Saateh, 2026</p></div></footer>
 <script id="gal-js">
 // Shows the Flickr album "Outside the lab" (up to 20 photos). The feed loads when the section comes near, or shortly after the page is ready.
 (()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),pic=big.querySelector('img'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0;
