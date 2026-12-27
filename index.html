@@ -252,7 +252,7 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 // The number at the end of its address changes every five minutes, so that browsers do not reuse an old list.
 (()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),pic=big.querySelector('img'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0;
 // Chosen order, mixing subjects and colours. Photos not listed here come first.
-const order='55729515199 55728308642 55729433943 55729692640 55729148471 55729492329 55728307867 55729279351 55729561285 55729716545 55727174951 55728177397 55728331777 55729279586 55729693185'.split(' '),rank=p=>order.indexOf(p.link.split('/')[5]);
+const order='55729515199 55729336632 55730306696 55729433943 55729692640 55729148471 55729492329 55730462263 55728307867 55729561285 55729279351 55729716545 55730524689 55729279586 55727174951 55728177397 55729693185'.split(' '),rank=p=>order.indexOf(p.link.split('/')[5]);
 const size=(u,c)=>u.replace(/_m\.(jpg|png|gif)$/,'_'+c+'.$1');
 // Camera file names such as DSC01784 are not shown as titles.
 const title=t=>/^(DSC|DSCF|DSCN|IMG|PXL|MVI|_|P\d)[\w-]*$/i.test(t=(t||'').trim())?'':t;
