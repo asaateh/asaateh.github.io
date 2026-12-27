@@ -9,10 +9,19 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="description" content="Research projects and publications of Abtin Saateh in nanophotonic biosensing, 3D tumor models and droplet microfluidics.">
 <!-- Typeface: Schibsted Grotesk, SIL Open Font License 1.1 -->
+<script id="theme-js">
+// Follows the device until the reader chooses light or dark. The choice is kept in this browser only.
+(()=>{const r=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');
+const set=()=>{let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.now=r.dataset.theme||(sys.matches?'dark':'light');document.querySelectorAll('.theme.low span').forEach(s=>s.textContent=r.dataset.now==='dark'?'Light mode':'Dark mode')};
+set();sys.addEventListener('change',set);addEventListener('storage',set);addEventListener('pageshow',set);document.addEventListener('DOMContentLoaded',set);
+document.addEventListener('click',e=>{if(!e.target.closest('.theme'))return;const t=r.dataset.now==='dark'?'light':'dark',go=()=>{try{localStorage.setItem('theme',t)}catch(e){}set();if(r.dataset.now!==t){r.dataset.theme=r.dataset.now=t}};
+document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(go):go()})})();
+</script>
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.1/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{--deep:#0a3a38;--paper:#fff;--ink:#12302f;--soft:#506866;--line:#d5dfdd;--gold:#d9a035;--link:#0b6660;--tint:#e3efec}
-@media (prefers-color-scheme:dark){:root{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440}}
+html{color-scheme:light}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0c2120;--ink:#edf3f1;--soft:#a3b8b5;--line:#264340;--link:#7fd0c4;--tint:#1b4440;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
@@ -171,6 +180,13 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 .dots a:hover span{opacity:1}
 @media(prefers-reduced-motion:reduce){.dots i,.dots span{transition:none}}
 @media print{.dots{display:none}}
+/* light and dark switch */
+.menu>nav{display:flex;justify-content:space-between;align-items:center}
+.theme{display:inline-flex;align-items:center;gap:8px;padding:8px;margin-right:-8px;border:0;border-radius:6px;background:none;color:#dce8e6;font:inherit;font-size:.9375rem;cursor:pointer}.theme:hover{color:#fff}.theme:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.theme svg{display:none;width:20px;height:20px}.theme.low{display:none;margin:0 0 0 -8px}
+html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
+@media(max-width:620px){.theme.top{display:none}.theme.low{display:inline-flex;margin-top:14px}}
+@media print{.theme{display:none!important}}
 </style>
 </head>
 <body>
@@ -183,7 +199,7 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 <div class="panel wrap"><div class="tiles"><a href="../news/#top" data-l="All news" style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h40v36a5 5 0 0 0 5 5H13a5 5 0 0 1-5-5z"/><path d="M48 26h9v24a5 5 0 0 1-9 0"/><path d="M16 24h24" stroke="#d9a035"/><path d="M16 33h10v12H16zM32 33h8M32 40h8M32 46h8"/></svg><span class="lab">All news</span></a><a href="../news/#y2026" data-l="2026" style="--i:1"><span class=yr>2026</span><span class="lab note">JACS and Nature Comm. papers</span></a><a href="../news/#y2025" data-l="2025" style="--i:2"><span class=yr>2025</span><span class="lab note">Private PhD defense</span></a><a href="../news/#y2024" data-l="2024" style="--i:3"><span class=yr>2024</span><span class="lab note">Hot Paper in Angewandte</span></a><a href="../news/#y2023" data-l="2023" style="--i:4"><span class=yr>2023</span><span class="lab note">A sensor for sepsis</span></a><a href="../news/#y2022" data-l="2022" style="--i:5"><span class=yr>2022</span><span class="lab note">Three SensUs prizes</span></a><a href="../news/#y2021" data-l="2021" style="--i:6"><span class=yr>2021</span><span class="lab note">Joining CONSENSE</span></a><a href="../news/#y2019" data-l="2019" style="--i:7"><span class=yr>2019</span><span class="lab note">Lab on a Chip cover</span></a><a href="../news/#y2018" data-l="2018" style="--i:8"><span class=yr>2018</span><span class="lab note">First papers</span></a></div></div></li>
 <li><a href="../explained/" aria-expanded="false">Science in plain words</a>
 <div class="panel wrap"><div class="tiles few"><a href="../explained/#top" data-l="All posts" style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h48v32H30L18 55V44H8z"/><path d="M18 23h28M18 32h18" stroke="#d9a035"/></svg><span class="lab">All posts</span></a><a href="../explained/#blood" data-l="When too much looks like too little" style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 54V43l-8-9M18 43l8-9M46 54V43l-8-9M46 43l8-9M18 14v7l-7 8M18 21l7 8"/><path d="M4 56h56" stroke="#d9a035"/><circle cx="18" cy="31" r="5" fill="#d8405e" stroke="none"/><circle cx="46" cy="31" r="5" fill="#d8405e" stroke="none"/><circle cx="18" cy="11" r="7" fill="#d9a035" stroke="none"/></svg><span class="lab">When too much looks like too little</span></a><a href="../explained/#reset" data-l="A sensor that can start over" style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20a22 22 0 1 0 4 14"/><path d="M52 8v13H39"/><path d="M27 42q5-5 0-10t0-10M37 42q5-5 0-10t0-10" stroke="#d8405e"/></svg><span class="lab">A sensor that can start over</span></a><a href="../explained/#droplets" data-l="Feeling droplets instead of filming them" style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h56M4 40h56"/><rect x="8" y="23" width="18" height="12" rx="6" fill="currentColor"/><rect x="38" y="23" width="18" height="12" rx="6" fill="currentColor"/><path d="M24 46h4M31 46h4M38 46h4" stroke="#d9a035" stroke-width="4"/><path d="M4 56h16c3 0 3-5 6-5s3 9 6 9 3-4 6-4h22" stroke="#d8405e"/></svg><span class="lab">Feeling droplets instead of filming them</span></a></div></div></li>
-</ul></nav><div class="sheet"></div></div>
+</ul><button type="button" class="theme top" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg></button></nav><div class="sheet"></div></div>
 <div class="veil"></div>
 <header class="hero" id="top"><div class="wrap intro"><h1>Research</h1></div></header>
 <main class="wrap">
@@ -206,7 +222,7 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 <p class="after">* Shared first authorship. Profiles on <a href="https://orcid.org/0000-0002-0768-237X" target="_blank" rel="noopener">ORCID</a> and <a href="https://scholar.google.com/citations?user=TzyEK1YAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </section>
 </main>
-<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026</div></footer>
+<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026<div><button type="button" class="theme low" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span></span></button></div></div></footer>
 <script id="focus-js">
 // Sections away from the reading position fade softly. Nothing moves by itself.
 (()=>{const secs=[...document.querySelectorAll('main>section')];let box=[],h=1,max=1,busy=false;
