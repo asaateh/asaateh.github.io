@@ -157,14 +157,16 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 @media print{.dots{display:none}}
 /* the news panel has two rows */
 @media(min-width:821px){.many{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:8px}}
-/* older news: a line that opens */
-.fold{border-top:1px solid var(--line)}.fold summary{display:grid;align-items:baseline;padding:13px 34px 13px 0;cursor:pointer;list-style:none;position:relative}.fold summary::-webkit-details-marker{display:none}
-.fold summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.fold[open] summary::after{transform:translateY(4px) rotate(225deg)}
-.fold .key{margin:0;color:var(--soft)}.fold h3{margin:0}.fold summary:hover h3{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}.fold summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.fold>p{color:var(--soft);margin:-6px 34px 18px 0}
-@media(min-width:721px){.fold summary{grid-template-columns:170px minmax(0,1fr);column-gap:36px}.fold>p{margin-left:206px}}
-main section:has(.fold){padding-top:clamp(66px,8vh,84px);padding-bottom:0}main section:has(.fold):last-child{padding-bottom:clamp(60px,9vh,100px)}
-@media print{.fold summary::after{display:none}}
+/* past years: one line each, opened with a click */
+main>section.past{padding:0;opacity:1!important;scroll-margin-top:72px;border-top:1px solid var(--line)}main>section.past:last-child{border-bottom:1px solid var(--line);margin-bottom:clamp(64px,10vh,110px)}
+main>section:first-child{padding-bottom:clamp(44px,7vh,72px)}
+.year summary{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:baseline;padding:20px 40px 20px 0;cursor:pointer;list-style:none;position:relative}.year summary::-webkit-details-marker{display:none}
+.year summary h2{margin:0;font-size:1.5rem;line-height:1.2}.year summary span{color:var(--soft)}
+.year summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.year[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.year summary:hover h2{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}.year summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.year[open]{padding-bottom:26px}
+@media(min-width:721px){.year summary{grid-template-columns:170px minmax(0,1fr);column-gap:36px}}
+@media print{.year summary::after{display:none}}
 /* light and dark switch */
 .menu>nav{display:flex;justify-content:space-between;align-items:center}
 .theme{display:inline-flex;align-items:center;gap:8px;padding:8px;margin-right:-8px;border:0;border-radius:6px;background:none;color:#dce8e6;font:inherit;font-size:.9375rem;cursor:pointer}.theme:hover{color:#fff}.theme:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
@@ -193,51 +195,51 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 <div class="row"><p class="key">April</p><div><h3>I defended my PhD thesis in public</h3><p>It is official now. I have just given my public defense at EPFL. <a href="https://actu.epfl.ch/news/saateh-successfully-defends-his-phd-thesis" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></div></div>
 <div class="row"><p class="key">January</p><div><h3>Our new paper is out in the Journal of the American Chemical Society</h3><p>We are introducing PLASM-ART, a digital microarray that measures several biomarkers at once from less than 10 &micro;L of serum. <a href="https://www.linkedin.com/posts/abtin-saateh_jacs-share-7422237509268451328-d6hG/" target="_blank" rel="noopener">Read my post on LinkedIn</a> or <a href="https://doi.org/10.1021/jacs.5c17838" target="_blank" rel="noopener">open the paper</a>.</p></div></div>
 </section>
-<section id="y2025"><h2>2025</h2>
+<section id="y2025" class="past"><details class="year"><summary><h2>2025</h2><span>Private PhD defense</span></summary>
 <div class="row"><p class="key">December</p><div><h3>Our new paper is out in Surfaces and Interfaces</h3><p>Jiarui Gao and I propose a simple optical measure that tells how well DNA is attached to gold nanoparticles. <a href="https://doi.org/10.1016/j.surfin.2025.108387" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
 <div class="row"><p class="key">November</p><div><h3>I passed my private PhD defense</h3><p>It is finally my turn to write the classic defense post. The public defense comes next. <a href="https://www.linkedin.com/posts/abtin-saateh_its-finally-my-turn-to-write-the-classic-share-7397235626598895617-V2Be/" target="_blank" rel="noopener">Read my post on LinkedIn</a>.</p></div></div>
 <div class="row"><p class="key">September</p><div><h3>NEOSENS and CSEM join forces</h3><p>We are teaming up to develop a portable biosensor that will detect cyanotoxins in water on site. <a href="https://www.linkedin.com/posts/csem_biosensing-healthtech-environmentalmonitoring-activity-7377233092865961984-Ob-k" target="_blank" rel="noopener">Read the CSEM post on LinkedIn</a>.</p></div></div>
 <div class="row"><p class="key">August</p><div><h3>New paper with Tsinghua University</h3><p>Our collaboration on gold nanoparticle assemblies for Raman sensing is now out in ACS Applied Materials &amp; Interfaces. <a href="https://doi.org/10.1021/acsami.5c13180" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
 <div class="row"><p class="key">July</p><div><h3>New preprint on single-molecule continuous sensing</h3><p>With our CONSENSE partners, we have just shared a biosensor that follows very low concentrations continuously, one molecule at a time. <a href="https://doi.org/10.26434/chemrxiv-2025-mdd7v-v2" target="_blank" rel="noopener">Read the preprint</a>.</p></div></div>
 <div class="row"><p class="key">February</p><div><h3>NEOSENS is now a company</h3><p>What began as a student project at the SensUs competition is now officially a start-up. Visit the <a href="https://neosens-dx.com/" target="_blank" rel="noopener">NEOSENS website</a>.</p></div></div>
-</section>
-<section id="y2024"><h2>2024</h2>
+</details></section>
+<section id="y2024" class="past"><details class="year"><summary><h2>2024</h2><span>Hot Paper in Angewandte</span></summary>
 <div class="row"><p class="key">December</p><div><h3>Our CONSENSE Perspective is out in ACS Sensors</h3><p>Guilherme Gouveia and I share the first authorship of this Perspective on monitoring acute inflammation continuously. <a href="https://doi.org/10.1021/acssensors.4c02569" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
 <div class="row"><p class="key">November</p><div><h3>Speaking at NanoBioTech-Montreux</h3><p>I am giving a talk at the NanoBioTech-Montreux conference, by Lake Geneva.</p></div></div>
 <div class="row"><p class="key">October</p><div><h3>Hot Paper in Angewandte Chemie</h3><p>Our new paper has just been selected as a Hot Paper in Analytical Chemistry. The sensor resets itself in under one minute and keeps measuring for up to nine days. <a href="https://doi.org/10.1002/anie.202410076" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
 <div class="row"><p class="key">August</p><div><h3>Final CONSENSE meeting in Eindhoven</h3><p>Our network is closing with its last meeting and an open symposium, where I am giving a talk. <a href="https://www.consense-itn.eu/blog/follow-up-consense-meets-at-sensus-2024/" target="_blank" rel="noopener">Read the CONSENSE recap</a>, or look back at our earlier meetings in <a href="https://www.consense-itn.eu/blog/consense-meets-in-israel/" target="_blank" rel="noopener">April 2022</a>, <a href="https://www.consense-itn.eu/blog/back-in-the-netherlands-consense-meets-eu-project-officer-and-sensus-teams/" target="_blank" rel="noopener">September 2022</a>, <a href="https://www.consense-itn.eu/blog/follow-up-consense-meets-at-ku-leuven/" target="_blank" rel="noopener">Leuven</a>, <a href="https://www.consense-itn.eu/blog/follow-up-consense-meets-at-sensus-2023/" target="_blank" rel="noopener">September 2023</a> and <a href="https://www.consense-itn.eu/blog/follow-up-3rd-consense-week-in-aarhus/" target="_blank" rel="noopener">Aarhus</a>.</p></div></div>
 <div class="row"><p class="key">March</p><div><h3>CONSENSE secondment at Helia Biomonitoring</h3><p>I have just started a three-month stay at <a href="https://www.heliabiomonitoring.com/" target="_blank" rel="noopener">Helia Biomonitoring</a>, where I will investigate starch modifications for continuous biosensing.</p></div></div>
 <div class="row"><p class="key">January</p><div><h3>NEOSENS wins a FIT Innogrant</h3><p>We have just been awarded CHF 100,000 to develop our device for diagnosing sepsis in newborns. <a href="https://actu.epfl.ch/news/maven-health-and-neosens-awarded-to-develop-their-/" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></div></div>
-</section>
-<section id="y2023"><h2>2023</h2>
-<details class="fold"><summary><span class="key">December</span><h3>NEOSENS receives Venture Kick support</h3></summary><p>We have been selected for the first stage of Venture Kick, with our diagnostic assistant for sepsis in newborns. <a href="https://www.venturekick.ch/Startups-developing-smart-eyewear-for-visionimpaired-people-diagnostic-assistant-for-neonatal-sepsis-realtime-crop-growth-monitoring-AIassisted-geroprotectors-discovery-and-digital-innovation-for-the-waste-industry" target="_blank" rel="noopener">Read it on Venture Kick</a>.</p></details>
-<details class="fold"><summary><span class="key">September</span><h3>Our biosensor for sepsis in newborns is in the news</h3></summary><p>EPFL News is telling the story of NEOSENS, which began as a SensUs student project. <a href="https://actu.epfl.ch/news/new-biosensor-detects-sepsis-in-newborns/" target="_blank" rel="noopener">Read it on EPFL News</a>. It is also covered by <a href="https://www.iom3.org/resource/newborn-sepsis-biosensor-created-by-university.html" target="_blank" rel="noopener">IOM3</a>, <a href="https://www.azosensors.com/news.aspx?newsID=15581" target="_blank" rel="noopener">AZoSensors</a> and <a href="https://www.medicaldesignbriefs.com/component/content/article/49185-biosensor-detects-sepsis-in-newborns" target="_blank" rel="noopener">Medical Design Briefs</a>.</p></details>
-</section>
-<section id="y2022"><h2>2022</h2>
-<details class="fold"><summary><span class="key">October</span><h3>Three prizes for the EPFL SensUs team</h3></summary><p>Congratulations to Lau&rsquo;Sens, the student team I supervise. They have just won two first places and one second place with a biosensor for early sepsis detection. <a href="https://actu.epfl.ch/news/the-lau-sens-team-wins-three-prizes-at-the-sensus-" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></details>
-<details class="fold"><summary><span class="key">October</span><h3>CONSENSE secondment at TU/e</h3></summary><p>I am spending this month at Eindhoven University of Technology, where I will work on biosensing with single nanoparticles.</p></details>
-<details class="fold"><summary><span class="key">March</span><h3>Our 3D cancer cell platform is out in Small</h3></summary><p>The project I joined at TU Delft is now published. The platform shows how cancer cells invade the tissue around them. <a href="https://tudelft.nl/2022/tnw/tnw-cheme/tu-delft-and-lumc-researchers-develop-a-programmable-micro-platform-to-understand-cancer-progression-and-metastasis" target="_blank" rel="noopener">Read it on TU Delft News</a> or <a href="https://doi.org/10.1002/smll.202107757" target="_blank" rel="noopener">open the paper</a>.</p></details>
-</section>
-<section id="y2021"><h2>2021</h2>
-<details class="fold"><summary><span class="key">November</span><h3>I joined CONSENSE</h3></summary><p>I have just joined this European Marie Sk&#322;odowska-Curie network, which will train 15 doctoral researchers in continuous biosensing. <a href="https://www.consense-itn.eu/blog/consense-meets-for-the-first-time-in-the-netherlands/" target="_blank" rel="noopener">Read about the first meeting</a> or <a href="https://www.consense-itn.eu/" target="_blank" rel="noopener">visit the CONSENSE website</a>.</p></details>
-<details class="fold"><summary><span class="key">October</span><h3>Two prizes for the EPFL SensUs team</h3></summary><p>Congratulations to SenSwiss, the student team I supervise, with William Verstraeten and Deborah Scherrer Ma as co-captains. They have just won a first and a second place with a biosensor for influenza A in saliva. <a href="https://actu.epfl.ch/news/the-diversity-in-our-team-was-key-to-our-success" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></details>
-<details class="fold"><summary><span class="key">January</span><h3>How uniform can droplets get?</h3></summary><p>Our new paper in Chemical Engineering Science looks at the limits of making identical droplets. <a href="https://doi.org/10.1016/j.ces.2020.116093" target="_blank" rel="noopener">Open the paper</a>.</p></details>
-</section>
-<section id="y2020"><h2>2020</h2>
-<details class="fold"><summary><span class="key">November</span><h3>I joined EPFL for my PhD</h3></summary><p>I have just moved to Lausanne and joined the <a href="https://www.epfl.ch/labs/bios/" target="_blank" rel="noopener">Bionanophotonic Systems Laboratory</a>. I will now work on biosensors that use light to detect molecules.</p></details>
-</section>
-<section id="y2019"><h2>2019</h2>
-<details class="fold"><summary><span class="key">November</span><h3>I joined TU Delft</h3></summary><p>I have just joined the Boukany group, where I will use machine learning to analyze images of cancer cell spheroids. <a href="../research/#delft">See the project</a>.</p></details>
-<details class="fold"><summary><span class="key">October</span><h3>Our new paper is on the cover of Lab on a Chip</h3></summary><p>We are introducing iDM, a tool that measures the size and speed of microfluidic droplets in real time. <a href="https://doi.org/10.1039/c9lc00641a" target="_blank" rel="noopener">Open the paper</a> or <a href="../idm/" target="_blank" rel="noopener">explore the iDM project</a>.</p></details>
-<details class="fold"><summary><span class="key">August</span><h3>I defended my master&rsquo;s thesis</h3></summary><p>I have just defended my thesis at Bilkent University, on measuring microfluidic droplets in real time. <a href="https://hdl.handle.net/11693/52391" target="_blank" rel="noopener">Open the thesis</a>.</p></details>
-</section>
-<section id="y2018"><h2>2018</h2>
-<details class="fold"><summary><span class="key">October</span><h3>New paper on detecting glucose and DNA in drying droplets</h3></summary><p>We use evaporation to concentrate molecules in small droplets. The work is now out in ACS Omega. <a href="https://doi.org/10.1021/acsomega.8b00389" target="_blank" rel="noopener">Open the paper</a>.</p></details>
-<details class="fold"><summary><span class="key">May</span><h3>My first paper is out</h3></summary><p>It is a review in Chemosensors on ways to sense what is inside a droplet without using labels. <a href="https://doi.org/10.3390/chemosensors6020023" target="_blank" rel="noopener">Open the paper</a>.</p></details>
-</section>
-<section id="y2017"><h2>2017</h2>
-<details class="fold"><summary><span class="key">February</span><h3>I joined Bilkent University for my master&rsquo;s</h3></summary><p>I have just moved to Ankara and joined the Elbuken Lab, where I will work on microfluidics and droplets. <a href="../research/#ankara">See the projects</a>.</p></details>
-</section>
+</details></section>
+<section id="y2023" class="past"><details class="year"><summary><h2>2023</h2><span>A sensor for sepsis</span></summary>
+<div class="row"><p class="key">December</p><div><h3>NEOSENS receives Venture Kick support</h3><p>We have been selected for the first stage of Venture Kick, with our diagnostic assistant for sepsis in newborns. <a href="https://www.venturekick.ch/Startups-developing-smart-eyewear-for-visionimpaired-people-diagnostic-assistant-for-neonatal-sepsis-realtime-crop-growth-monitoring-AIassisted-geroprotectors-discovery-and-digital-innovation-for-the-waste-industry" target="_blank" rel="noopener">Read it on Venture Kick</a>.</p></div></div>
+<div class="row"><p class="key">September</p><div><h3>Our biosensor for sepsis in newborns is in the news</h3><p>EPFL News is telling the story of NEOSENS, which began as a SensUs student project. <a href="https://actu.epfl.ch/news/new-biosensor-detects-sepsis-in-newborns/" target="_blank" rel="noopener">Read it on EPFL News</a>. It is also covered by <a href="https://www.iom3.org/resource/newborn-sepsis-biosensor-created-by-university.html" target="_blank" rel="noopener">IOM3</a>, <a href="https://www.azosensors.com/news.aspx?newsID=15581" target="_blank" rel="noopener">AZoSensors</a> and <a href="https://www.medicaldesignbriefs.com/component/content/article/49185-biosensor-detects-sepsis-in-newborns" target="_blank" rel="noopener">Medical Design Briefs</a>.</p></div></div>
+</details></section>
+<section id="y2022" class="past"><details class="year"><summary><h2>2022</h2><span>Three SensUs prizes</span></summary>
+<div class="row"><p class="key">October</p><div><h3>Three prizes for the EPFL SensUs team</h3><p>Congratulations to Lau&rsquo;Sens, the student team I supervise. They have just won two first places and one second place with a biosensor for early sepsis detection. <a href="https://actu.epfl.ch/news/the-lau-sens-team-wins-three-prizes-at-the-sensus-" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></div></div>
+<div class="row"><p class="key">October</p><div><h3>CONSENSE secondment at TU/e</h3><p>I am spending this month at Eindhoven University of Technology, where I will work on biosensing with single nanoparticles.</p></div></div>
+<div class="row"><p class="key">March</p><div><h3>Our 3D cancer cell platform is out in Small</h3><p>The project I joined at TU Delft is now published. The platform shows how cancer cells invade the tissue around them. <a href="https://tudelft.nl/2022/tnw/tnw-cheme/tu-delft-and-lumc-researchers-develop-a-programmable-micro-platform-to-understand-cancer-progression-and-metastasis" target="_blank" rel="noopener">Read it on TU Delft News</a> or <a href="https://doi.org/10.1002/smll.202107757" target="_blank" rel="noopener">open the paper</a>.</p></div></div>
+</details></section>
+<section id="y2021" class="past"><details class="year"><summary><h2>2021</h2><span>Joined CONSENSE</span></summary>
+<div class="row"><p class="key">November</p><div><h3>I joined CONSENSE</h3><p>I have just joined this European Marie Sk&#322;odowska-Curie network, which will train 15 doctoral researchers in continuous biosensing. <a href="https://www.consense-itn.eu/blog/consense-meets-for-the-first-time-in-the-netherlands/" target="_blank" rel="noopener">Read about the first meeting</a> or <a href="https://www.consense-itn.eu/" target="_blank" rel="noopener">visit the CONSENSE website</a>.</p></div></div>
+<div class="row"><p class="key">October</p><div><h3>Two prizes for the EPFL SensUs team</h3><p>Congratulations to SenSwiss, the student team I supervise, with William Verstraeten and Deborah Scherrer Ma as co-captains. They have just won a first and a second place with a biosensor for influenza A in saliva. <a href="https://actu.epfl.ch/news/the-diversity-in-our-team-was-key-to-our-success" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></div></div>
+<div class="row"><p class="key">January</p><div><h3>How uniform can droplets get?</h3><p>Our new paper in Chemical Engineering Science looks at the limits of making identical droplets. <a href="https://doi.org/10.1016/j.ces.2020.116093" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
+</details></section>
+<section id="y2020" class="past"><details class="year"><summary><h2>2020</h2><span>Joined EPFL for my PhD</span></summary>
+<div class="row"><p class="key">November</p><div><h3>I joined EPFL for my PhD</h3><p>I have just moved to Lausanne and joined the <a href="https://www.epfl.ch/labs/bios/" target="_blank" rel="noopener">Bionanophotonic Systems Laboratory</a>. I will now work on biosensors that use light to detect molecules.</p></div></div>
+</details></section>
+<section id="y2019" class="past"><details class="year"><summary><h2>2019</h2><span>Lab on a Chip cover</span></summary>
+<div class="row"><p class="key">November</p><div><h3>I joined TU Delft</h3><p>I have just joined the Boukany group, where I will use machine learning to analyze images of cancer cell spheroids. <a href="../research/#delft">See the project</a>.</p></div></div>
+<div class="row"><p class="key">October</p><div><h3>Our new paper is on the cover of Lab on a Chip</h3><p>We are introducing iDM, a tool that measures the size and speed of microfluidic droplets in real time. <a href="https://doi.org/10.1039/c9lc00641a" target="_blank" rel="noopener">Open the paper</a> or <a href="../idm/" target="_blank" rel="noopener">explore the iDM project</a>.</p></div></div>
+<div class="row"><p class="key">August</p><div><h3>I defended my master&rsquo;s thesis</h3><p>I have just defended my thesis at Bilkent University, on measuring microfluidic droplets in real time. <a href="https://hdl.handle.net/11693/52391" target="_blank" rel="noopener">Open the thesis</a>.</p></div></div>
+</details></section>
+<section id="y2018" class="past"><details class="year"><summary><h2>2018</h2><span>First papers</span></summary>
+<div class="row"><p class="key">October</p><div><h3>New paper on detecting glucose and DNA in drying droplets</h3><p>We use evaporation to concentrate molecules in small droplets. The work is now out in ACS Omega. <a href="https://doi.org/10.1021/acsomega.8b00389" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
+<div class="row"><p class="key">May</p><div><h3>My first paper is out</h3><p>It is a review in Chemosensors on ways to sense what is inside a droplet without using labels. <a href="https://doi.org/10.3390/chemosensors6020023" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
+</details></section>
+<section id="y2017" class="past"><details class="year"><summary><h2>2017</h2><span>Joined Bilkent</span></summary>
+<div class="row"><p class="key">February</p><div><h3>I joined Bilkent University for my master&rsquo;s</h3><p>I have just moved to Ankara and joined the Elbuken Lab, where I will work on microfluidics and droplets. <a href="../research/#ankara">See the projects</a>.</p></div></div>
+</details></section>
 </main>
 <footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026<div><button type="button" class="theme low" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span></span></button></div></div></footer>
 <script id="focus-js">
@@ -289,6 +291,13 @@ document.body.append(box);
 const sync=()=>{const edge=hero.getBoundingClientRect().bottom;dots.forEach((d,i)=>{const b=d.getBoundingClientRect();d.classList.toggle('dark',b.top+b.height/2<edge);d.classList.toggle('on',src[i].hasAttribute('aria-current'))})};
 new MutationObserver(sync).observe(document.querySelector('.bar'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
 addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()})();
+</script>
+<script id="years-js">
+// A link to a year opens it. Printing opens all years.
+(()=>{const open=h=>{const d=/^#y\d{4}$/.test(h)&&document.querySelector(h+' details');if(d&&!d.open){d.open=true;return d}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname)open(a.hash)},true);
+const here=()=>{const d=open(location.hash);if(d)d.parentElement.scrollIntoView()};addEventListener('hashchange',here);here();
+addEventListener('beforeprint',()=>document.querySelectorAll('.year').forEach(d=>d.open=true))})();
 </script>
 </body>
 </html>
