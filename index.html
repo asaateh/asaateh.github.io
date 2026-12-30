@@ -152,9 +152,6 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 @media(prefers-reduced-motion:reduce){.strip img{transition:none}.big[open]{animation:none}}
 .bio .lead{margin-bottom:clamp(30px,3.4vw,44px)}
 .chead{margin:38px 0 16px}.courses{display:grid;gap:4px}.courses li{font-weight:650;line-height:1.5}.text .row div p{margin-top:6px;color:var(--soft)}.text .row .key{margin:0}
-/* drawing in Outside the lab */
-.viz{margin:0 0 30px}.viz canvas{height:clamp(220px,22vw,340px);margin:0;border-radius:10px;background:#0a3a38}
-@media print{.viz{display:none}}
 /* closing note */
 .bye{padding:clamp(56px,8vh,88px) 0 28px}.bye .ask{color:#fff;font-size:clamp(1.4rem,2.3vw,1.9rem);line-height:1.25;font-weight:600;letter-spacing:-.015em;text-wrap:balance;margin-bottom:16px}.bye a{color:#fff;font-weight:600}.bye .sig{margin-top:clamp(48px,7vh,76px)}
 /* page transitions */
@@ -251,7 +248,7 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 <div class="row"><p class="key">2026</p><div><h3>PhD Thesis Distinction</h3><p>EPFL doctoral program in Biotechnology and Bioengineering (EDBB).</p></div></div>
 <div class="row"><p class="key">2017 to 2019</p><div><h3>Merit-based scholarship</h3><p>Bilkent University, for my master&rsquo;s studies.</p></div></div>
 </section>
-<section id="outside" class="text"><h2 class="ico"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 53l19-31 11 17 6-9 18 23z"/><path d="M18 32l6 5 5-6"/><circle cx="47" cy="16" r="6" fill="#d9a035" stroke="none"/></svg><span>Outside the lab</span></h2><figure class="viz"><canvas id="peaks" role="img" aria-label="Illustration of mountains around a lake with a low sun, drawn like the peaks of a spectrum"></canvas></figure>
+<section id="outside" class="text"><h2 class="ico"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 53l19-31 11 17 6-9 18 23z"/><path d="M18 32l6 5 5-6"/><circle cx="47" cy="16" r="6" fill="#d9a035" stroke="none"/></svg><span>Outside the lab</span></h2>
 <p>When I am not working, I am probably hiking, often with a camera. Lausanne is a good place for that, with the Alps and the Jura both close by.</p>
 <p>Photography feels like a natural match for my research, because both are about light. In the lab I use it to detect molecules. In the mountains I just try to be there when it is good.</p>
 <p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
@@ -395,33 +392,6 @@ document.body.append(box);
 const sync=()=>{const edge=hero.getBoundingClientRect().bottom;dots.forEach((d,i)=>{const b=d.getBoundingClientRect();d.classList.toggle('dark',b.top+b.height/2<edge);d.classList.toggle('on',src[i].hasAttribute('aria-current'))})};
 new MutationObserver(sync).observe(document.querySelector('.bar'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
 addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync()})();
-</script>
-<script id="peaks-js">
-// Mountains around a lake at low sun. The ridges are drawn like the peaks of a spectrum.
-// The sun follows the pointer slowly, and its reflection moves on the water.
-(()=>{const c=document.getElementById('peaks'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W,H,L,land,lake,sun=.66,aim=.66,raf=0,prev=0,seen=true,until=0;
-const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')',n=5;
-const pk=[[[.12,.05,.5],[.34,.07,.72],[.52,.05,.5],[.8,.06,.66],[.97,.05,.5]],[[.03,.06,.62],[.24,.05,.8],[.44,.06,.55],[.72,.05,.62],[.9,.06,.85]],[[.14,.06,.8],[.36,.05,.5],[.58,.06,.62],[.83,.05,.7]],[[.02,.07,.8],[.27,.05,.6],[.49,.05,.38],[.7,.06,.5],[.95,.07,.85]],[[.1,.08,.7],[.4,.06,.3],[.66,.06,.28],[.88,.08,.75]]];
-function build(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;L=H*.76;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
-const u=Math.max(W,900),off=(u-W)/2,y=(i,x)=>{const s=(x+off)/u;let v=.035*Math.sin(s*47+i*2)+.018*Math.sin(s*113+i);for(const[p,w,a]of pk[i])v+=a/(1+(Math.abs(s-p)/w)**1.7);return L-(v*H*(.4-.05*i)+H*.1-i*H*.018)};
-const sheet=()=>{const b=document.createElement('canvas');b.width=c.width;b.height=c.height;const k=b.getContext('2d');k.scale(d,d);return[b,k]};
-const line=(k,i,f)=>{k.beginPath();for(let x=0;x<=W+2;x+=2){const v=y(i,x);k[x?'lineTo':'moveTo'](x,f?L+(L-v)*.55:v)}};
-let k;[land,k]=sheet();for(let i=0;i<n;i++){const t=i/(n-1),q=k.createLinearGradient(0,L-H*.5,0,L);q.addColorStop(0,mix([88,128,104],[9,46,45],t));q.addColorStop(1,mix([150,150,100],[12,66,62],t));
-line(k,i);k.lineTo(W+2,L+1);k.lineTo(0,L+1);k.fillStyle=q;k.fill();line(k,i);k.strokeStyle='rgba(255,218,140,'+(.75-.5*t)+')';k.lineWidth=1.3;k.stroke()}
-[lake,k]=sheet();k.beginPath();k.rect(0,L,W,H);k.clip();k.fillStyle='#0c4541';k.fillRect(0,L,W,H);for(let i=0;i<n;i++){line(k,i,1);k.lineTo(W+2,L);k.lineTo(0,L);k.globalAlpha=.42;k.fillStyle=mix([70,110,92],[8,44,43],i/(n-1));k.fill()}
-draw(0)}
-function draw(t){const x=sun*W,y=H*(.33+.16*(2*sun-1)**2),R=Math.min(H*.36,y);g.clearRect(0,0,W,H);
-let q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,'rgba(255,214,130,.62)');q.addColorStop(.45,'rgba(217,160,53,.22)');q.addColorStop(1,'rgba(217,160,53,0)');g.fillStyle=q;g.fillRect(x-R,y-R,2*R,2*R);
-g.fillStyle='#ffe3a1';g.beginPath();g.arc(x,y,H*.075,0,7);g.fill();g.drawImage(land,0,0,W,H);g.drawImage(lake,0,0,W,H);
-g.save();g.beginPath();g.rect(0,L,W,H-L);g.clip();q=g.createRadialGradient(x,L,0,x,L,H*.7);q.addColorStop(0,'rgba(240,190,96,.42)');q.addColorStop(1,'rgba(240,190,96,0)');g.fillStyle=q;g.fillRect(0,L,W,H);
-const m=Math.round((H-L)/4.4);for(let k=0;k<m;k++){const v=k/m,s=t/1000,w=(12+78*v)*(.62+.38*Math.sin(k*2.7+s*1.1));g.fillStyle='rgba(255,222,150,'+(.8*(1-v*.55))+')';g.fillRect(x-w/2+Math.sin(k*1.9+s*.8)*(4+7*v),L+4+(H-L)*v,w,1.6)}g.restore()}
-function tick(now){raf=0;const dt=Math.min(60,now-prev);prev=now;sun+=(aim-sun)*(1-Math.exp(-dt/650));draw(now);if(seen&&(!still||now<until))run()}
-function run(){if(!raf)raf=requestAnimationFrame(tick)}
-const move=e=>{const b=c.getBoundingClientRect();aim=Math.min(.94,Math.max(.06,(e.clientX-b.left)/b.width));until=performance.now()+3500;run()};
-c.addEventListener('pointermove',move);c.addEventListener('pointerdown',move);
-new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen&&!still)run()}).observe(c);
-let w=0;new ResizeObserver(()=>{if(c.clientWidth!==w){w=c.clientWidth;build();if(!still)run()}}).observe(c)})();
 </script>
 </body>
 </html>
