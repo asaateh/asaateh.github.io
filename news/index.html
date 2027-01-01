@@ -241,7 +241,7 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 <div class="row"><p class="key">February</p><div><h3>I joined Bilkent University for my master&rsquo;s</h3><p>I have just moved to Ankara and joined the Elbuken Lab, where I will work on microfluidics and droplets. <a href="../research/#ankara">See the projects</a>.</p></div></div>
 </details></section>
 </main>
-<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, 2026<div><button type="button" class="theme low" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span></span></button></div></div></footer>
+<footer><div class="wrap"><a href="../" style="color:inherit">Abtin Saateh</a>, <span class="thisyear">2027</span><div><button type="button" class="theme low" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span></span></button></div></div></footer>
 <script id="focus-js">
 // Sections away from the reading position fade softly. Nothing moves by itself.
 (()=>{const secs=[...document.querySelectorAll('main>section')];let box=[],h=1,max=1,busy=false;
@@ -299,5 +299,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');i
 const here=()=>{const d=open(location.hash);if(d)d.parentElement.scrollIntoView()};addEventListener('hashchange',here);here();
 addEventListener('beforeprint',()=>document.querySelectorAll('.year').forEach(d=>d.open=true))})();
 </script>
+<script>document.querySelector('.thisyear').textContent=new Date().getFullYear()</script>
 </body>
 </html>
