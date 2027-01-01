@@ -157,9 +157,9 @@ html{scroll-padding-top:0}footer{margin-top:max(96px,22vh)}
 @media print{.dots{display:none}}
 /* the news panel has two rows */
 @media(min-width:821px){.many{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:8px}}
-/* past years: one line each, opened with a click */
+/* years fold with a click, the newest starts open */
 main>section.past{padding:0;opacity:1!important;scroll-margin-top:72px;border-top:1px solid var(--line)}main>section.past:last-child{border-bottom:1px solid var(--line);margin-bottom:clamp(64px,10vh,110px)}
-main>section:first-child{padding-bottom:clamp(44px,7vh,72px)}
+main>section.past:first-child{margin-top:clamp(48px,7vh,76px)}
 .year summary{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:baseline;padding:20px 40px 20px 0;cursor:pointer;list-style:none;position:relative}.year summary::-webkit-details-marker{display:none}
 .year summary h2{margin:0;font-size:1.5rem;line-height:1.2}.year summary span{color:var(--soft)}
 .year summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.year[open] summary::after{transform:translateY(5px) rotate(225deg)}
@@ -195,13 +195,13 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 <div class="veil"></div>
 <header class="hero" id="top"><div class="wrap intro"><h1>News</h1></div></header>
 <main class="wrap">
-<section id="y2026"><h2>2026</h2>
+<section id="y2026" class="past"><details class="year" open><summary><h2>2026</h2></summary>
 <div class="row"><p class="key">December</p><div><h3>Our new paper is out in Nature Communications</h3><p>We are introducing a digital biosensor that uses tiny air cavities in silicon and a neural network to count single gold nanoparticles. <a href="https://www.nature.com/articles/s41467-026-79876-w" target="_blank" rel="noopener">Open the paper</a> or <a href="../research/#epfl">see it among my research projects</a>.</p></div></div>
 <div class="row"><p class="key">August</p><div><h3>Speaking at EPFL BioEngineering Day</h3><p>I am presenting my work at the yearly event of the EPFL Institute of Bioengineering.</p></div></div>
 <div class="row"><p class="key">May</p><div><h3>Innosuisse supports NEOSENS</h3><p>NEOSENS has just received an Innosuisse grant for an innovation project with CSEM. <a href="https://www.linkedin.com/posts/neosenstechnology_waterquality-environmentalmonitoring-deeptech-activity-7460261183917490177-qDau" target="_blank" rel="noopener">Read the NEOSENS post on LinkedIn</a>.</p></div></div>
 <div class="row"><p class="key">April</p><div><h3>I defended my PhD thesis in public</h3><p>It is official now. I have just given my public defense at EPFL. <a href="https://actu.epfl.ch/news/saateh-successfully-defends-his-phd-thesis" target="_blank" rel="noopener">Read it on EPFL News</a>.</p></div></div>
 <div class="row"><p class="key">January</p><div><h3>Our new paper is out in the Journal of the American Chemical Society</h3><p>We are introducing PLASM-ART, a digital microarray that measures several biomarkers at once from less than 10 &micro;L of serum. <a href="https://www.linkedin.com/posts/abtin-saateh_jacs-share-7422237509268451328-d6hG/" target="_blank" rel="noopener">Read my post on LinkedIn</a> or <a href="https://doi.org/10.1021/jacs.5c17838" target="_blank" rel="noopener">open the paper</a>.</p></div></div>
-</section>
+</details></section>
 <section id="y2025" class="past"><details class="year"><summary><h2>2025</h2></summary>
 <div class="row"><p class="key">December</p><div><h3>Our new paper is out in Surfaces and Interfaces</h3><p>Jiarui Gao and I propose a simple optical measure that tells how well DNA is attached to gold nanoparticles. <a href="https://doi.org/10.1016/j.surfin.2025.108387" target="_blank" rel="noopener">Open the paper</a>.</p></div></div>
 <div class="row"><p class="key">November</p><div><h3>I passed my private PhD defense</h3><p>It is finally my turn to write the classic defense post. The public defense comes next. <a href="https://www.linkedin.com/posts/abtin-saateh_its-finally-my-turn-to-write-the-classic-share-7397235626598895617-V2Be/" target="_blank" rel="noopener">Read my post on LinkedIn</a>.</p></div></div>
