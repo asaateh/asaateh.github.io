@@ -193,6 +193,10 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 .arr:hover:not(:disabled){border-color:var(--link)}
 .find{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;padding-top:20px;border-top:1px solid #2b5a57}.find a{font-weight:600;text-decoration:none}.find a:hover{text-decoration:underline}
 #education .row div p a{color:inherit;text-decoration-color:#8fa9a5}#education .row div p a:hover{color:var(--link);text-decoration-color:currentColor}
+/* the white line follows the open menu title */
+.ink{position:absolute;z-index:3;left:0;height:3px;background:#fff;pointer-events:none;opacity:0;transition:transform .32s cubic-bezier(.3,.8,.3,1),width .32s cubic-bezier(.3,.8,.3,1),opacity .2s}
+.inked .cats>li>a[aria-current]{border-color:transparent}.inked .cats>li.rest>a[aria-current]{color:#dce8e6}
+@media(prefers-reduced-motion:reduce){.ink{transition:none}}@media print{.ink{display:none}}
 </style>
 </head>
 <body>
@@ -358,8 +362,13 @@ let w=0;new ResizeObserver(()=>{if(c.clientWidth!==w){w=c.clientWidth;build();ru
 <script id="menu-js">
 // Drop-down panels: hover with a mouse, tap on touch screens, Down arrow on a keyboard.
 (()=>{const menu=document.querySelector('.menu'),sheet=menu.querySelector('.sheet'),veil=document.querySelector('.veil'),items=[...menu.querySelectorAll('.cats>li')];let open=null,t,touch=false;
+const ink=document.createElement('i'),now=items.find(li=>li.firstElementChild.hasAttribute('aria-current'));ink.className='ink';menu.append(ink);menu.classList.add('inked');
+// The line sits under the open title, and goes back to the current page when the menu closes.
+const line=still=>{const li=open||now;if(now)now.classList.toggle('rest',!!open&&open!==now);if(!li){ink.style.opacity=0;return}const a=li.firstElementChild.getBoundingClientRect(),m=menu.getBoundingClientRect();if(still||ink.style.opacity!=='1')ink.style.transition='none';
+ink.style.width=a.width+'px';ink.style.top=a.bottom-m.top-3+'px';ink.style.transform='translateX('+(a.left-m.left)+'px)';ink.style.opacity=1;if(ink.style.transition){ink.offsetWidth;ink.style.transition=''}};
+line(true);addEventListener('resize',()=>line(true));document.fonts&&document.fonts.ready.then(()=>line(true));
 const size=()=>{sheet.style.height=open?open.querySelector('.panel').offsetHeight+'px':'0'};
-function show(li){clearTimeout(t);if(li===open)return;open=li;items.forEach(x=>{x.classList.toggle('open',x===li);x.firstElementChild.setAttribute('aria-expanded',x===li)});size();veil.classList.toggle('show',!!li)}
+function show(li){clearTimeout(t);if(li===open)return;open=li;items.forEach(x=>{x.classList.toggle('open',x===li);x.firstElementChild.setAttribute('aria-expanded',x===li)});size();line();veil.classList.toggle('show',!!li)}
 const later=(li,ms)=>{clearTimeout(t);t=setTimeout(()=>show(li),ms)};
 items.forEach(li=>{const a=li.firstElementChild;
 li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')later(li,open?60:110)});
