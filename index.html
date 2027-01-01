@@ -121,7 +121,7 @@ canvas{height:clamp(240px,28vw,560px)}
 .tiles .yr{height:60px;display:flex;align-items:center;font-size:clamp(1.5rem,2vw,2.1rem);font-weight:700;letter-spacing:-.03em;color:#fff;transform-origin:0 50%;transition:transform .25s}
 .tiles .note{font-weight:400;color:#c4d8d5}
 .few a{flex:0 1 215px}
-.veil{position:fixed;inset:0;z-index:4;background:rgba(4,24,23,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil{position:fixed;inset:0;z-index:4;background:rgba(4,24,23,.42);opacity:0;pointer-events:none;transition:opacity .3s}
 .veil.show{opacity:1}
 @media(max-width:820px){.panel{padding-top:10px;padding-bottom:22px}.tiles{flex-direction:column;gap:0}.tiles a,.few a{flex:none;flex-direction:row;align-items:center;gap:18px;padding:9px 0;font-size:1.0625rem}.tiles svg,.tiles img{width:38px;height:38px;flex:none}.tiles .yr{height:38px;width:64px;font-size:1.35rem;flex:none}}
 @media(prefers-reduced-motion:reduce){.tiles svg,.tiles img,.tiles .yr{transition:none!important}.tiles a{transform:none!important;transition:opacity .25s!important}}
@@ -198,6 +198,15 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 .inked .cats>li>a[aria-current]{border-color:transparent}.inked .cats>li.rest>a[aria-current]{color:#dce8e6}
 @media print{.ink{display:none}}
 @media(min-width:821px){.tiles.many{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* soft links: colours and underlines fade instead of switching */
+a{transition:color .25s,text-decoration-color .25s,text-decoration-thickness .25s}
+.tiles .lab,.year summary h2,.stops button b{text-decoration:underline transparent;text-underline-offset:.2em;transition:text-decoration-color .25s}.tiles a:hover .lab,.year summary:hover h2,.stops button:hover b{text-decoration-color:currentColor}
+.veil{background:rgba(4,24,23,.64)}
+.find a,.key a{text-decoration:underline transparent}.find a:hover,.key a:hover{text-decoration-color:currentColor}
+.strip img{opacity:0;transition:opacity .6s,transform .5s cubic-bezier(.2,.8,.3,1)}.strip img.ok{opacity:1}
+.big{grid-template-rows:minmax(0,1fr) auto;opacity:0;transition:opacity .32s,display .32s allow-discrete,overlay .32s allow-discrete}.big[open]{opacity:1;animation:none}@starting-style{.big[open]{opacity:0}}
+.big .pic{grid-template:minmax(0,1fr)/minmax(0,1fr)}.big .pic img{grid-area:1/1;transition:opacity .4s}
+@media(prefers-reduced-motion:reduce){.strip img{transition:opacity .6s}.strip button:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -247,7 +256,7 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 <p>Then there is coffee, which I take almost as seriously as my experiments. I am always happy to talk about science, mountains or photographs over a good cup.</p>
 <div class="gal"><div class="strip"></div>
 <div class="galbar"><p>Photos from my <a href="https://www.flickr.com/photos/26871741@N02/albums/72177720337751994" target="_blank" rel="noopener">Flickr</a></p><button type="button" class="arr back" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr more" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-<dialog class="big" aria-label="Photo"><div class="pic"><img alt=""></div><div class="cap"><span></span><a target="_blank" rel="noopener">View on Flickr</a></div>
+<dialog class="big" aria-label="Photo"><div class="pic"></div><div class="cap"><span></span><a target="_blank" rel="noopener">View on Flickr</a></div>
 <button type="button" class="arr prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arr next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="arr shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 </section>
 </main>
@@ -256,16 +265,20 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 <script id="gal-js">
 // Shows the Flickr album "Outside the lab" (up to 20 photos). The feed loads when the section comes near, or shortly after the page is ready.
 // The number at the end of its address changes every five minutes, so that browsers do not reuse an old list.
-(()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),pic=big.querySelector('img'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0;
+(()=>{const gal=document.querySelector('.gal'),strip=gal.querySelector('.strip'),back=gal.querySelector('.back'),more=gal.querySelector('.more'),big=document.querySelector('.big'),box=big.querySelector('.pic'),name=big.querySelector('.cap span'),link=big.querySelector('.cap a'),prev=big.querySelector('.prev'),next=big.querySelector('.next');let list=[],at=0,turn=0;
 // Chosen order, mixing subjects and colours. Photos not listed here come first.
 const order='55729515199 55729336632 55730306696 55729433943 55729692640 55729148471 55729492329 55730462263 55728307867 55729561285 55729279351 55729716545 55730524689 55729279586 55727174951 55728177397 55729693185'.split(' '),rank=p=>order.indexOf(p.link.split('/')[5]);
 const size=(u,c)=>u.replace(/_m\.(jpg|png|gif)$/,'_'+c+'.$1');
 // Camera file names such as DSC01784 are not shown as titles.
 const title=t=>/^(DSC|DSCF|DSCN|IMG|PXL|MVI|_|P\d)[\w-]*$/i.test(t=(t||'').trim())?'':t;
 function arrows(){const m=strip.scrollWidth-strip.clientWidth;back.hidden=more.hidden=m<8;back.disabled=strip.scrollLeft<4;more.disabled=strip.scrollLeft>m-4}
-function show(i){at=(i+list.length)%list.length;const p=list[at];pic.src=size(p.src,'b');pic.alt=p.title||'Photo from the Flickr page of Abtin Saateh';name.textContent=p.title;name.hidden=!p.title;link.href=p.link;prev.hidden=next.hidden=list.length<2}
+function show(i){at=(i+list.length)%list.length;const p=list[at],n=new Image(),my=++turn;if(!big.open)box.replaceChildren();
+// The next photo fades in over the last one, once it has loaded.
+n.alt=p.title||'Photo from the Flickr page of Abtin Saateh';n.src=size(p.src,'b');
+const put=()=>{if(my!==turn)return;const old=[...box.children];n.style.opacity=0;box.append(n);n.offsetWidth;n.style.opacity=1;old.forEach(o=>{o.style.opacity=0;setTimeout(()=>o.remove(),420)})};n.decode().then(put,put);
+[1,-1].forEach(d=>{new Image().src=size(list[(at+d+list.length)%list.length].src,'b')});name.textContent=p.title;name.hidden=!p.title;link.href=p.link;prev.hidden=next.hidden=list.length<2}
 window.flickrPhotos=d=>{list=(d.items||[]).map(i=>({src:i.media.m,link:i.link,title:title(i.title)})).filter(p=>/^https:\/\/live\.staticflickr\.com\//.test(p.src)&&/^https:\/\/www\.flickr\.com\//.test(p.link)).sort((a,b)=>rank(a)-rank(b));
-if(!list.length){gal.hidden=true;return}list.forEach((p,i)=>{const b=document.createElement('button'),m=document.createElement('img');b.type='button';b.setAttribute('aria-label','Enlarge '+(p.title||'photo '+(i+1)));m.src=size(p.src,'z');m.alt=p.title||'Photo from the Flickr page of Abtin Saateh';m.onload=arrows;m.onerror=()=>{b.remove();arrows()};b.append(m);b.onclick=()=>{show(i);big.showModal()};strip.append(b)});arrows()};
+if(!list.length){gal.hidden=true;return}list.forEach((p,i)=>{const b=document.createElement('button'),m=document.createElement('img');b.type='button';b.setAttribute('aria-label','Enlarge '+(p.title||'photo '+(i+1)));m.src=size(p.src,'z');m.alt=p.title||'Photo from the Flickr page of Abtin Saateh';m.onload=()=>{m.className='ok';arrows()};m.onerror=()=>{b.remove();arrows()};b.append(m);b.onclick=()=>{show(i);big.showModal()};strip.append(b)});arrows()};
 const move=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 back.onclick=()=>move(-1);more.onclick=()=>move(1);strip.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);
 prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);big.querySelector('.shut').onclick=()=>big.close();

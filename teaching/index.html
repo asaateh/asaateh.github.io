@@ -122,7 +122,7 @@ canvas{height:clamp(240px,28vw,560px)}
 .tiles .yr{height:60px;display:flex;align-items:center;font-size:clamp(1.5rem,2vw,2.1rem);font-weight:700;letter-spacing:-.03em;color:#fff;transform-origin:0 50%;transition:transform .25s}
 .tiles .note{font-weight:400;color:#c4d8d5}
 .few a{flex:0 1 215px}
-.veil{position:fixed;inset:0;z-index:4;background:rgba(4,24,23,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil{position:fixed;inset:0;z-index:4;background:rgba(4,24,23,.42);opacity:0;pointer-events:none;transition:opacity .3s}
 .veil.show{opacity:1}
 @media(max-width:820px){.panel{padding-top:10px;padding-bottom:22px}.tiles{flex-direction:column;gap:0}.tiles a,.few a{flex:none;flex-direction:row;align-items:center;gap:18px;padding:9px 0;font-size:1.0625rem}.tiles svg,.tiles img{width:38px;height:38px;flex:none}.tiles .yr{height:38px;width:64px;font-size:1.35rem;flex:none}}
 @media(prefers-reduced-motion:reduce){.tiles svg,.tiles img,.tiles .yr{transition:none!important}.tiles a{transform:none!important;transition:opacity .25s!important}}
@@ -185,6 +185,10 @@ html[data-now=dark] .theme .sun,html[data-now=light] .theme .moon{display:block}
 .inked .cats>li>a[aria-current]{border-color:transparent}.inked .cats>li.rest>a[aria-current]{color:#dce8e6}
 @media print{.ink{display:none}}
 @media(min-width:821px){.tiles.many{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* soft links: colours and underlines fade instead of switching */
+a{transition:color .25s,text-decoration-color .25s,text-decoration-thickness .25s}
+.tiles .lab,.year summary h2,.stops button b{text-decoration:underline transparent;text-underline-offset:.2em;transition:text-decoration-color .25s}.tiles a:hover .lab,.year summary:hover h2,.stops button:hover b{text-decoration-color:currentColor}
+.veil{background:rgba(4,24,23,.64)}
 </style>
 </head>
 <body>
